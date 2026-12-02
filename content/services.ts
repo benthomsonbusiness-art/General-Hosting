@@ -34,17 +34,17 @@ export const SERVICES: Service[] = [
     slug: "missed-calls",
     name: "Missed call text-back",
     kind: "flagship",
-    summary: "Every missed call gets a text back in minutes.",
+    summary: "Prepare a reply when a call goes unanswered.",
     metaTitle: "Missed call text-back for gyms and service businesses",
     metaDescription:
-      "When you miss a call during a class or appointment, the caller gets a text back in minutes with open times. You approve every text from your phone.",
+      "Temporant can build a workflow that drafts a reply with available times after a missed call. Your team reviews and approves each text before it goes out.",
     h1: "Stop losing bookings to missed calls",
-    dek: "When you're coaching a class, on a call or out on a site, callers get a text back in minutes with real open times. You approve with one tap.",
+    dek: "We connect your phone and calendar so missed calls can trigger a draft with available times. Your team approves the text before it goes out.",
     cta: CTA,
     areas: [
-      { title: "Text back in minutes", body: "Before they book somewhere else." },
+      { title: "Draft a reply", body: "Give your team something ready to review." },
       { title: "Real open times", body: "Pulled straight from your calendar." },
-      { title: "During classes or after hours", body: "A reply is ready whenever the phone rings." },
+      { title: "During classes or after hours", body: "Set when missed calls should trigger a draft." },
       { title: "You approve", body: "One tap from your phone." },
     ],
     steps: SETUP,
@@ -56,7 +56,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Do I need a new phone number?",
-        a: "Usually not. Missed calls forward from the number you already use.",
+        a: "We check your phone provider and number in the audit to see what can stay in place.",
       },
       {
         q: "What if nobody approves in time?",
@@ -69,12 +69,12 @@ export const SERVICES: Service[] = [
     slug: "instant-booking",
     name: "Instant booking for web leads",
     kind: "secondary",
-    summary: "Website inquiries get an open time and a booked spot fast.",
+    summary: "Follow up with website inquiries using times from your calendar.",
     metaTitle: "Instant booking for web leads",
     metaDescription:
       "When someone fills out the form on your website, we check fit, find an open class or slot on your calendar and draft the text for you to approve.",
     h1: "Book web leads while they're still interested",
-    dek: "When someone fills out your trial, consult or quote form, we match an open time on your calendar and draft the text. You approve, and they're booked.",
+    dek: "When someone fills out your trial, consult or quote form, we match an open time on your calendar and draft the text. Your team approves the message. The lead chooses a time before the booking is confirmed.",
     cta: CTA,
     areas: [
       { title: "Fit check", body: "Matches your classes, area or roles." },
@@ -87,7 +87,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Which calendars and tools does it work with?",
-        a: "Google Calendar, Calendly, HubSpot, Greenhouse, Jobber and most studio or booking calendars.",
+        a: "Google Calendar and Calendly are examples. We check the tools you use and what they can share during the audit.",
       },
       {
         q: "What if an inquiry isn't a clear fit?",
@@ -134,7 +134,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const INTEGRATIONS = {
-  heading: "Works with the tools you already use",
+  heading: "Example tools we can check during the audit",
   note: "",
 };
 

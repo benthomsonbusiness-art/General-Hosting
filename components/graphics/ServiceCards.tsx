@@ -4,8 +4,8 @@ import { ServiceArt } from "@/components/graphics/ServiceArt";
 import { SERVICES, serviceHref } from "@/content/services";
 
 const SHORT: Record<string, string> = {
-  "missed-calls": "Every missed call gets a text back in minutes.",
-  "instant-booking": "Website leads get an open time and a booked spot fast.",
+  "missed-calls": "Prepare a reply when a call goes unanswered.",
+  "instant-booking": "Follow up with web leads using times from your calendar.",
   reminders: "Recurring classes and appointments confirmed by text.",
 };
 

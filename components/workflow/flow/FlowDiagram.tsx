@@ -112,7 +112,7 @@ function Tip({
       ) : null}
       {alternatives?.length ? (
         <span className="flow-tip-row">
-          <span className="flow-tip-label">Also works with</span>
+          <span className="flow-tip-label">Other tools to check</span>
           <span className="flow-tip-chips">
             {alternatives.map((alt) => (
               <span key={alt} className="flow-tip-chip">
