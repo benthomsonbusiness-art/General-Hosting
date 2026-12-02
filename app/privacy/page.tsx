@@ -1,9 +1,10 @@
 import { LegalFrame, LegalSection } from "@/components/layout/LegalFrame";
+import { offer } from "@/content/offer";
 import { pageMetadata } from "@/lib/seo";
 
 const title = "Privacy";
 const description =
-  "Privacy notice for Temporant: what the booking audit form collects, how inquiries are delivered, and how to request deletion.";
+  "Privacy notice for Temporant: the contact page opens an email to inquiries@temporant.com, and how to ask about a message you sent.";
 
 export const metadata = pageMetadata({ title, description, path: "/privacy", noindex: true });
 
@@ -17,43 +18,29 @@ export default function PrivacyPage() {
     >
       <LegalSection heading="Information this site collects">
         <p>
-          The booking audit form collects your name, work email, company and role, which workflow
-          you need, and your note about where bookings slip (including optional business type or
-          weekly missed-lead estimates prefilled from the calculator). For spam and abuse protection,
-          the form includes a hidden honeypot field, checks your network address in memory to enforce
-          a short ten-minute rate limit, and when enabled verifies a Cloudflare Turnstile anti-bot
-          token. Standard edge request metadata such as browser headers and pages visited are
-          processed by Cloudflare to serve and protect the site.
+          The contact page opens an email to {offer.inquiryEmail} in your mail program. The message
+          you write is delivered by that program to {offer.inquiryEmail}. The site does not receive
+          it through a form. Cloudflare processes ordinary request data, such as browser headers and
+          pages visited, to serve and protect the site.
         </p>
       </LegalSection>
       <LegalSection heading="How it is used">
         <p>
-          Submissions are used only to review and reply to your inquiry, prevent automated spam or
-          abuse, and operate the site. Temporant does not sell or rent visitor information.
+          Email sent to {offer.inquiryEmail} is read so Temporant can reply. Temporant does not sell
+          or rent visitor information.
         </p>
       </LegalSection>
       <LegalSection heading="Who receives it">
-        <p>
-          When configured, the inquiry route forwards your submission over HTTPS to our internal
-          notification webhook and sends plain-text email through Resend using your work email as
-          the reply-to address. If optional inquiry storage is enabled on Cloudflare D1, the
-          submission is saved alongside its delivery status and, when a salt secret is configured,
-          a daily rotating SHA-256 hash of the network address (never the raw IP address). When
-          Turnstile is enabled, Cloudflare processes the challenge token to block automated bots.
-        </p>
+        <p>Your mail program delivers the message to {offer.inquiryEmail}.</p>
       </LegalSection>
       <LegalSection heading="How long it is kept">
         <p>
-          In-memory rate-limit counters expire ten minutes after the request. Inquiry messages and
-          any stored inquiry records are retained only as long as reasonably needed to reply, manage
-          an active client relationship, or meet legal obligations, and are deleted earlier upon
-          verified request.
+          Messages at that address are kept long enough to reply, and removed sooner when you ask.
         </p>
       </LegalSection>
       <LegalSection heading="Requests">
         <p>
-          To request access to, correction of, or deletion of an inquiry you submitted, email
-          inquiries@temporant.com from the address used on the form.
+          To ask about a message you sent, email {offer.inquiryEmail} from the same address.
         </p>
       </LegalSection>
     </LegalFrame>

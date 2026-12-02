@@ -2,10 +2,10 @@
 import { z } from "zod";
 
 export const PRACTICE_INTERESTS = [
-  "Instant Booking",
-  "Missed Call Text-back",
-  "Appointment Reminders",
   "Not Sure Yet",
+  "Missed Call Text-back",
+  "Instant Booking",
+  "Appointment Reminders",
 ] as const;
 
 export type PracticeInterest = (typeof PRACTICE_INTERESTS)[number];

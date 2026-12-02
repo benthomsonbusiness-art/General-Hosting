@@ -71,14 +71,14 @@ function entries(): SearchEntry[] {
       url: "/privacy",
       title: "Privacy",
       type: "Page",
-      summary: "How Temporant handles inquiry form submissions and visitor data.",
+      summary: "How Temporant handles email to inquiries@temporant.com and visitor data.",
       keywords: "legal privacy data",
     },
     {
       url: "/terms",
       title: "Terms",
       type: "Page",
-      summary: "Terms governing use of temporant.com.",
+      summary: "Terms for using temporant.com. A booking audit email does not create a contract.",
       keywords: "legal terms",
     },
     ...SERVICES.map(

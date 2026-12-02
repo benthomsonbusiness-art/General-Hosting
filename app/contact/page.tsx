@@ -1,4 +1,5 @@
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { MailtoAudit } from "@/components/forms/MailtoAudit";
 import { HardwareFrame } from "@/components/media/HardwareFrame";
 import { PricingList, PricingNotes } from "@/components/offer/Pricing";
 import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
@@ -14,7 +15,6 @@ export const metadata = pageMetadata({
 });
 
 const INQUIRY_LIVE = process.env.NEXT_PUBLIC_INQUIRY_LIVE === "1";
-const MAILTO = `mailto:${offer.inquiryEmail}?subject=Booking%20audit%20request`;
 
 export default function ContactPage() {
   return (
@@ -55,15 +55,7 @@ export default function ContactPage() {
               <InquiryForm />
             </div>
           ) : (
-            <div className="max-w-[40rem]">
-              <h2 className="h2">Email {offer.inquiryEmail}</h2>
-              <p className="mt-4 text-[15px] text-slate">
-                Ben reads every note. Write {offer.inquiryEmail} and he will reply personally.
-              </p>
-              <a href={MAILTO} className="btn btn-primary mt-8">
-                Email {offer.inquiryEmail}
-              </a>
-            </div>
+            <MailtoAudit email={offer.inquiryEmail} />
           )}
         </div>
       </div>

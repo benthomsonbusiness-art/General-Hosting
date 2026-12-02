@@ -27,8 +27,9 @@ export default function TermsPage() {
       </LegalSection>
       <LegalSection heading="Inquiries">
         <p>
-          Requesting a booking audit asks for an introductory conversation. Submitting the form
-          does not reserve capacity, form a contract, or obligate either party.
+          Requesting a booking audit asks for an introductory conversation. Emailing
+          inquiries@temporant.com does not reserve capacity, form a contract, or obligate either
+          party.
         </p>
       </LegalSection>
       <LegalSection heading="Materials on the site">
