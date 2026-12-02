@@ -475,15 +475,16 @@
   }
 
   .home-workflow-art {
-    position: relative;
-    display: block;
-    height: clamp(10rem, 16vw, 12rem);
+    display: grid;
+    min-height: 14rem;
     overflow: hidden;
     border-radius: 0.8rem 0.8rem 0 0;
     background: var(--obsidian);
   }
 
   .home-workflow-art .art {
+    position: relative;
+    min-width: 0;
     padding: clamp(0.72rem, 1.6vw, 1.25rem);
   }
 
