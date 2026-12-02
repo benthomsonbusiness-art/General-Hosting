@@ -34,7 +34,7 @@ function BookingArt() {
         </span>
         <span className="flex items-center justify-between rounded-[5px] border border-[rgb(255_107_74_/_0.4)] bg-[rgb(255_107_74_/_0.12)] px-2 py-1 font-mono text-ivory">
           <span>Booked</span>
-          <Check size={12} strokeWidth={2.5} className="text-gold" />
+          <Check size={12} strokeWidth={2.5} className="text-ivory" />
         </span>
       </span>
     </span>
@@ -74,14 +74,14 @@ function TextBackArt() {
     <span className="art-thread">
       <span className="flex items-center justify-between rounded-[7px] border border-[rgb(251_246_241_/_0.12)] bg-[rgb(14_8_5_/_0.78)] px-3 py-1.5 text-[11.5px]">
         <span className="inline-flex items-center gap-1.5 text-ivory">
-          <PhoneMissed size={13} strokeWidth={2} className="text-gold" />
+          <PhoneMissed size={13} strokeWidth={2} className="text-ivory" />
           <span>Missed call · 6:15 p.m.</span>
         </span>
         <span className="inline-flex items-center gap-[2px]">
           {MINI_WAVE.map((h, idx) => (
             <span
               key={idx}
-              className="w-[2.5px] rounded-full bg-[linear-gradient(180deg,#fde047,#ff6b4a)]"
+              className="w-[2.5px] rounded-full bg-ivory"
               style={{ height: `${h}px` }}
             />
           ))}
@@ -92,7 +92,7 @@ function TextBackArt() {
       </span>
       <span className="art-bubble">Tomorrow 5:30 please</span>
       <span className="inline-flex items-center gap-1.5 self-end rounded-full border border-[rgb(255_107_74_/_0.45)] bg-[rgb(255_107_74_/_0.14)] px-2.5 py-1 font-mono text-[11px] font-medium text-ivory">
-        <Check size={12} strokeWidth={2.5} className="text-gold" />
+        <Check size={12} strokeWidth={2.5} className="text-ivory" />
         Held · Tomorrow 5:30 p.m.
       </span>
     </span>

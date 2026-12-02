@@ -20,7 +20,7 @@ export function RepoPanel() {
     <div className="repo-panel" role="region" aria-label="What stays in your accounts">
       <div className="repo-bar justify-between">
         <span className="inline-flex items-center gap-2">
-          <KeyRound aria-hidden size={15} strokeWidth={2} className="text-gold" />
+          <KeyRound aria-hidden size={15} strokeWidth={2} className="text-ivory" />
           <span className="repo-path font-semibold">Inside your accounts</span>
         </span>
         <span className="rounded-full border border-[rgb(253_224_71_/_0.35)] bg-[rgb(253_224_71_/_0.08)] px-2.5 py-0.5 font-mono text-[11.5px] text-cyan">
@@ -35,7 +35,7 @@ export function RepoPanel() {
             className="relative rounded-[8px] border border-[rgb(251_246_241_/_0.12)] bg-[linear-gradient(180deg,#1f140e,#120a07)] px-3 py-2.5"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-gold">0{idx + 1}</span>
+              <span className="font-mono text-[11px] text-ivory">0{idx + 1}</span>
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-cyan" />
             </div>
             <p className="mt-1 text-[13px] font-semibold text-ivory">{acct.label}</p>
@@ -50,16 +50,16 @@ export function RepoPanel() {
           return (
             <li
               key={item.name}
-              className="flex items-center justify-between gap-3 px-5 py-3 text-[14.5px] text-ivory transition-colors hover:bg-[rgb(251_246_241_/_0.03)]"
+              className="flex flex-col items-start gap-2 px-5 py-3 text-[14.5px] text-ivory transition-colors hover:bg-[rgb(251_246_241_/_0.03)] sm:flex-row sm:items-center sm:justify-between sm:gap-3"
             >
-              <span className="inline-flex min-w-0 items-center gap-3">
+              <span className="inline-flex items-start gap-3">
                 <span
                   aria-hidden
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] border border-[rgb(251_246_241_/_0.12)] bg-[#1c120d] text-gold"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-[6px] border border-[rgb(251_246_241_/_0.12)] bg-[#1c120d] text-ivory"
                 >
                   <Icon size={14} strokeWidth={1.75} />
                 </span>
-                <span className="truncate">{item.name}</span>
+                <span>{item.name}</span>
               </span>
               <span className="shrink-0 rounded-[5px] border border-[rgb(251_246_241_/_0.12)] bg-[rgb(251_246_241_/_0.03)] px-2 py-0.5 font-mono text-[11.5px] text-muted">
                 {item.tag}

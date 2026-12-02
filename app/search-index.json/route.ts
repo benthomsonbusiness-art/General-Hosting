@@ -44,7 +44,14 @@ function entries(): SearchEntry[] {
       title: "How it works",
       type: "Page",
       summary: APPROACH_PAGE.dek,
-      keywords: "how it works setup steps audit questions",
+      keywords: "how it works setup steps audit questions price cost pricing fee",
+    },
+    {
+      url: "/pricing",
+      title: "Pricing",
+      type: "Page",
+      summary: "Free audit, one setup fee, and monthly care. No other fees.",
+      keywords: "price cost pricing fee fees audit setup care month",
     },
     {
       url: "/about",
@@ -58,7 +65,7 @@ function entries(): SearchEntry[] {
       title: `Contact: ${CTA_LABEL}`,
       type: "Page",
       summary: CONTACT.dek,
-      keywords: "email inquiry form consultation",
+      keywords: "email inquiry form consultation price cost pricing fee",
     },
     {
       url: "/privacy",

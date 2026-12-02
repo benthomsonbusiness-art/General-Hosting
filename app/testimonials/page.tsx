@@ -43,6 +43,7 @@ export default function TestimonialsPage() {
                           {item.location ? ` · ${item.location}` : ""}
                         </span>
                         {item.project ? <span className="mt-3 block text-[15px] text-body">{item.project}</span> : null}
+                        <span className="mt-3 block text-[15px] text-muted">You still approve every text before it sends.</span>
                         {workflow ? (
                           <Link
                             href={`/workflows/${workflow.id}`}

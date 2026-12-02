@@ -102,7 +102,7 @@ export const SEARCH_PAGE = {
 
 export const TESTIMONIALS_PAGE = {
   metaDescription:
-    "What gyms, event companies and service businesses say after Temporant set up their booking: faster replies, fewer no-shows and hours saved weekly.",
+    "A note from Blessinger Entertainment in Bloomington. You still approve every text before it sends, including on the calendar work described here.",
   dek: "What clients say.",
   empty: "Client stories will appear here soon. Request an audit to walk through how it works.",
 };

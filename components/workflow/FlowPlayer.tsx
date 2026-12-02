@@ -231,12 +231,12 @@ function StoryArtifact({
     return (
       <div className="rounded-[10px] border border-[rgb(251_246_241_/_0.14)] bg-[#0b0604] p-4 shadow-[inset_0_1px_0_rgb(251_246_241_/_0.06)]">
         <div className="flex items-center justify-between gap-2 text-[12px]">
-          <span className="inline-flex items-center gap-1.5 font-mono text-gold">
-            <span aria-hidden className="pulse-dot h-2 w-2 rounded-full bg-gold" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-ivory">
+            <span aria-hidden className="pulse-dot h-2 w-2 rounded-full bg-ivory" />
             {artifact.badge}
           </span>
           {artifact.wave ? (
-            <PhoneMissed aria-hidden size={14} className="text-gold" />
+            <PhoneMissed aria-hidden size={14} className="text-ivory" />
           ) : (
             <Globe aria-hidden size={14} className="text-muted" />
           )}
@@ -292,8 +292,8 @@ function StoryArtifact({
     return (
       <div className="rounded-[10px] border border-[rgb(255_107_74_/_0.42)] bg-[linear-gradient(180deg,#20120c,#0e0805)] p-4 shadow-[0_0_28px_-8px_rgb(255_107_74_/_0.35)]">
         <div className="flex items-center justify-between gap-2 text-[12px]">
-          <span className="inline-flex items-center gap-1.5 font-mono text-gold-hi">
-            <UserCheck aria-hidden size={14} className="text-gold" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-ivory">
+            <UserCheck aria-hidden size={14} className="text-ivory" />
             {artifact.badge}
           </span>
           <span className="font-mono text-[11px] text-muted">{artifact.channel}</span>
@@ -314,12 +314,12 @@ function StoryArtifact({
   return (
     <div className="rounded-[10px] border border-[rgb(255_107_74_/_0.45)] bg-[linear-gradient(180deg,#22130d,#0d0705)] p-4">
       <div className="flex items-center justify-between gap-2 text-[12px]">
-        <span className="inline-flex items-center gap-1.5 font-mono font-medium text-gold-hi">
-          <CalendarCheck aria-hidden size={14} className="text-gold" />
+        <span className="inline-flex items-center gap-1.5 font-mono font-medium text-ivory">
+          <CalendarCheck aria-hidden size={14} className="text-ivory" />
           {artifact.badge}
         </span>
         <span className="inline-flex items-center gap-1 rounded-full bg-[rgb(255_107_74_/_0.18)] px-2 py-0.5 font-mono text-[11px] text-ivory">
-          <Check aria-hidden size={11} strokeWidth={2.5} className="text-gold" />
+          <Check aria-hidden size={11} strokeWidth={2.5} className="text-ivory" />
           Live
         </span>
       </div>
@@ -332,7 +332,7 @@ function StoryArtifact({
             key={idx}
             className={`h-1.5 rounded-[2px] ${
               idx === artifact.filled - 1
-                ? "bg-gold shadow-[0_0_8px_#ff6b4a]"
+                ? "bg-ivory"
                 : idx < artifact.filled
                   ? "bg-[rgb(253_224_71_/_0.68)]"
                   : "bg-[rgb(251_246_241_/_0.12)]"
@@ -440,7 +440,7 @@ export function FlowPlayer({
 
         <div className="mt-3.5 h-[2px] w-full overflow-hidden rounded-full bg-[rgb(251_246_241_/_0.1)]" aria-hidden>
           <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#fde047,#f97316,#ff6b4a)] transition-transform duration-300 origin-left"
+            className="h-full rounded-full bg-ivory transition-transform duration-300 origin-left"
             style={{ transform: `scaleX(${progressRatio})` }}
           />
         </div>
@@ -455,7 +455,7 @@ export function FlowPlayer({
             ) : null}
             {current.result ? (
               <p className="inline-flex items-center gap-2 rounded-[7px] border border-[rgb(255_107_74_/_0.45)] bg-[rgb(255_107_74_/_0.12)] px-3.5 py-2 text-[14px] font-semibold text-ivory">
-                <Check aria-hidden size={16} strokeWidth={2.5} className="text-gold" />
+                <Check aria-hidden size={16} strokeWidth={2.5} className="text-ivory" />
                 {current.result}
               </p>
             ) : null}

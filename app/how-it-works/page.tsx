@@ -1,5 +1,6 @@
 import { Faq } from "@/components/content/Blocks";
 import { IconCards, ScopeSteps, StepTrack } from "@/components/graphics/Graphics";
+import { costAnswer, PricingNotes } from "@/components/offer/Pricing";
 import { ServiceCards } from "@/components/graphics/ServiceCards";
 import { ClosingCta } from "@/components/layout/ClosingCta";
 import { HelpCta } from "@/components/layout/HelpCta";
@@ -57,8 +58,9 @@ export default function HowItWorksPage() {
           <h2 id="scope" className="h2">
             How we get started
           </h2>
-          <div className="mt-10">
+          <div id="pricing" className="mt-10">
             <ScopeSteps />
+            <PricingNotes />
           </div>
         </Container>
       </Section>
@@ -80,7 +82,11 @@ export default function HowItWorksPage() {
             Questions
           </h2>
           <div className="lg:col-span-8">
-            <Faq items={APPROACH_FAQ} />
+            <Faq
+              items={APPROACH_FAQ.map((item) =>
+                item.q === "What does it cost?" ? { ...item, a: costAnswer() } : item,
+              )}
+            />
           </div>
         </Container>
       </Section>

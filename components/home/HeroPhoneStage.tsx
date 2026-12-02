@@ -40,16 +40,16 @@ export function HeroPhoneStage() {
 
   return (
     <div className="hero-phone" role="region" aria-label="Missed call text-back console">
-      <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5 text-[13px]">
+      <div className="flex flex-col items-start gap-1.5 border-b border-line pb-3.5 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <span className="inline-flex items-center gap-2 font-medium text-ivory">
           <span
             aria-hidden
-            className={`h-2 w-2 rounded-full ${approved ? "bg-cyan" : "pulse-dot bg-gold shadow-[0_0_10px_#ff6b4a]"}`}
+            className={`h-2 w-2 rounded-full ${approved ? "bg-cyan" : "pulse-dot bg-ivory"}`}
           />
-          <PhoneMissed aria-hidden size={14} strokeWidth={2} className="text-gold" />
+          <PhoneMissed aria-hidden size={14} strokeWidth={2} className="text-ivory" />
           <span>Missed call · 6:15 p.m.</span>
         </span>
-        <span className="font-mono text-[12px] text-muted tabular-nums">(973) 555-0148</span>
+        <span className="font-mono text-[12px] whitespace-nowrap text-muted tabular-nums">Example · (973) 555-0148</span>
       </div>
 
       <div className="mt-3.5 rounded-[10px] border border-[rgb(251_246_241_/_0.1)] bg-[#0b0604] p-3.5 shadow-[inset_0_1px_0_rgb(251_246_241_/_0.05)]">
@@ -62,9 +62,9 @@ export function HeroPhoneStage() {
           <svg viewBox="0 0 288 42" className="h-9 w-full" aria-hidden>
             <defs>
               <linearGradient id={gradId} x1="0" y1="0" x2="288" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset={0} stopColor="#FDE047" />
-                <stop offset={0.52} stopColor="#F97316" />
-                <stop offset={1} stopColor="#EF4444" />
+                <stop offset={0} stopColor="#FBF6F1" />
+                <stop offset={0.52} stopColor="#FDE047" />
+                <stop offset={1} stopColor="#FBF6F1" />
               </linearGradient>
             </defs>
             <line x1="0" y1="21" x2="288" y2="21" stroke="rgb(251 246 241 / 0.08)" strokeDasharray="2 4" />
@@ -96,7 +96,7 @@ export function HeroPhoneStage() {
           <span className="inline-flex items-center gap-1.5 font-medium text-muted">
             <span
               aria-hidden
-              className={`h-1.5 w-1.5 rounded-full ${approved ? "bg-gold" : "bg-cyan"}`}
+              className={`h-1.5 w-1.5 rounded-full ${approved ? "bg-ivory" : "bg-cyan"}`}
             />
             {approved ? "Sent from your number" : "Draft reply · Open spots matched"}
           </span>
@@ -115,7 +115,7 @@ export function HeroPhoneStage() {
         <div
           className={`mt-2 rounded-[10px] border p-3.5 text-[14.5px] leading-relaxed text-ivory transition-colors ${
             approved
-              ? "border-[rgb(255_107_74_/_0.38)] bg-[linear-gradient(180deg,#25140d,#150b07)]"
+              ? "border-[rgb(251_246_241_/_0.28)] bg-[linear-gradient(180deg,#1c120d,#150b07)]"
               : "border-[rgb(253_224_71_/_0.32)] bg-[linear-gradient(180deg,#22170e,#130c08)] shadow-[inset_3px_0_0_#fde047]"
           }`}
         >
@@ -157,13 +157,13 @@ export function HeroPhoneStage() {
               </button>
             </div>
 
-            <div className="rounded-[9px] border border-[rgb(255_107_74_/_0.38)] bg-[rgb(255_107_74_/_0.09)] p-3">
+            <div className="rounded-[9px] border border-[rgb(251_246_241_/_0.2)] bg-[rgb(251_246_241_/_0.05)] p-3">
               <div className="flex items-center justify-between gap-2 text-[13px]">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-ivory">
-                  <CalendarCheck aria-hidden size={15} strokeWidth={2} className="text-gold" />
+                  <CalendarCheck aria-hidden size={15} strokeWidth={2} className="text-ivory" />
                   {option.booked}
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-gold-hi">
+                <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-ivory">
                   <Check aria-hidden size={13} strokeWidth={2.5} />
                   Booked
                 </span>
@@ -178,7 +178,7 @@ export function HeroPhoneStage() {
                         key={idx}
                         className={`h-1.5 rounded-[2px] ${
                           isNew
-                            ? "bg-gold shadow-[0_0_8px_#ff6b4a]"
+                            ? "bg-ivory"
                             : isFilled
                               ? "bg-[rgb(253_224_71_/_0.65)]"
                               : "bg-[rgb(251_246_241_/_0.12)]"

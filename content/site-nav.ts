@@ -30,6 +30,7 @@ export const FOOTER: NavLink[] = [
   { label: "Testimonials", href: "/testimonials" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Search", href: "/search" },
 ];
 

@@ -127,8 +127,8 @@ export function LeadLeakCalculator() {
       <div className="repo-panel p-6 sm:p-8 lg:col-span-5" aria-live="polite">
         <div className="flex items-center justify-between gap-3 border-b border-line pb-4 text-[12.5px]">
           <span className="inline-flex items-center gap-2 font-mono text-ivory">
-            <TrendingUp aria-hidden size={15} className="text-gold" />
-            Monthly recovery estimate
+            <TrendingUp aria-hidden size={15} className="text-ivory" />
+            Illustration of recovered bookings, not a fee
           </span>
           <span className="font-mono text-muted tabular-nums">{monthlyLeads} leads / mo</span>
         </div>
@@ -148,12 +148,12 @@ export function LeadLeakCalculator() {
           </div>
         </div>
 
-        <div className="mt-5 rounded-[10px] border border-[rgb(255_107_74_/_0.32)] bg-[linear-gradient(180deg,#20120c,#0e0805)] p-4">
+        <div className="mt-5 rounded-[10px] border border-line bg-[#0b0604] p-4">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-[13.5px] text-muted">Monthly bookings recovered</p>
             <span className="font-mono text-[11.5px] text-cyan">{preset.label}</span>
           </div>
-          <p className="mt-1 font-mono text-3xl font-semibold text-gold tabular-nums sm:text-4xl">
+          <p className="mt-1 font-mono text-3xl font-semibold text-ivory tabular-nums sm:text-4xl">
             {formattedMonthly} / mo
           </p>
           <div className="mt-3.5 grid grid-cols-20 gap-1" aria-hidden>
@@ -163,7 +163,7 @@ export function LeadLeakCalculator() {
                 className={`h-2 rounded-[2px] transition-colors ${
                   idx < activeBars
                     ? idx >= activeBars - 2
-                      ? "bg-gold shadow-[0_0_8px_#ff6b4a]"
+                      ? "bg-ivory"
                       : "bg-[linear-gradient(180deg,#fde047,#f97316)]"
                     : "bg-[rgb(251_246_241_/_0.1)]"
                 }`}
@@ -174,7 +174,7 @@ export function LeadLeakCalculator() {
 
         <Link
           href={auditHref}
-          className="copper-key mt-6 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[15px] font-semibold"
+          className="btn btn-primary mt-6 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[15px] font-semibold"
         >
           <span>Request a booking audit</span>
           <ArrowRight aria-hidden size={17} strokeWidth={2} />

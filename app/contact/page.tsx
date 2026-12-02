@@ -1,9 +1,11 @@
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { HardwareFrame } from "@/components/media/HardwareFrame";
+import { PricingList, PricingNotes } from "@/components/offer/Pricing";
 import { Breadcrumbs } from "@/components/nav/Breadcrumbs";
+import { offer } from "@/content/offer";
 import { CONTACT } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
-import { INQUIRY_EMAIL, SITE_LOCALITY } from "@/lib/site";
+import { SITE_LOCALITY } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact",
@@ -12,6 +14,7 @@ export const metadata = pageMetadata({
 });
 
 const INQUIRY_LIVE = process.env.NEXT_PUBLIC_INQUIRY_LIVE === "1";
+const MAILTO = `mailto:${offer.inquiryEmail}?subject=Booking%20audit%20request`;
 
 export default function ContactPage() {
   return (
@@ -28,6 +31,13 @@ export default function ContactPage() {
               <li key={step}>{step}</li>
             ))}
           </ul>
+          <div id="pricing" className="mt-10">
+            <h2 className="h3">What it costs</h2>
+            <div className="mt-5">
+              <PricingList columns="grid-cols-1" />
+            </div>
+            <PricingNotes />
+          </div>
           <p className="mt-8 text-[15px] text-muted">{SITE_LOCALITY}</p>
           <div className="mt-8 hidden lg:block">
             <HardwareFrame
@@ -40,23 +50,21 @@ export default function ContactPage() {
           </div>
         </div>
         <div data-surface="light" className="bg-ivory px-5 py-10 text-ink sm:px-8 lg:col-span-7 lg:px-16 lg:py-16">
-          {INQUIRY_LIVE ? null : (
-            <div className="mb-6 max-w-[40rem] rounded-[6px] border border-[rgb(20_12_8_/_0.16)] bg-[#f3ece2] p-4">
-              <p className="text-[15px] text-ink">
-                {CONTACT.offline} Email{" "}
-                <a
-                  href={`mailto:${INQUIRY_EMAIL}?subject=Booking%20audit%20request`}
-                  className="font-semibold underline underline-offset-4"
-                >
-                  {INQUIRY_EMAIL}
-                </a>{" "}
-                directly and Ben will reply personally.
+          {INQUIRY_LIVE ? (
+            <div className="max-w-[40rem]">
+              <InquiryForm />
+            </div>
+          ) : (
+            <div className="max-w-[40rem]">
+              <h2 className="h2">Email {offer.inquiryEmail}</h2>
+              <p className="mt-4 text-[15px] text-slate">
+                Ben reads every note. Write {offer.inquiryEmail} and he will reply personally.
               </p>
+              <a href={MAILTO} className="btn btn-primary mt-8">
+                Email {offer.inquiryEmail}
+              </a>
             </div>
           )}
-          <div className="max-w-[40rem]">
-            <InquiryForm />
-          </div>
         </div>
       </div>
     </section>

@@ -717,7 +717,7 @@ html[data-modality="pointer"] :focus-visible {
     }
 
     .flow-item[data-kind="human"] > .flow-node > .flow-tip .flow-tip-kicker {
-      color: var(--gold);
+      color: var(--ivory);
     }
 
     .flow-tip-app {
@@ -1306,8 +1306,8 @@ input[type="range"]::-webkit-slider-runnable-track {
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
-    #fde047 0%,
-    var(--gold) var(--range-pct),
+    var(--ivory) 0%,
+    var(--ivory) var(--range-pct),
     rgb(251 246 241 / 0.14) var(--range-pct),
     rgb(251 246 241 / 0.14) 100%
   );
@@ -1320,7 +1320,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 22px;
   margin-top: -8px;
   background:
-    linear-gradient(90deg, transparent 9px, var(--gold) 9px, var(--gold) 11px, transparent 11px),
+    linear-gradient(90deg, transparent 9px, var(--obsidian) 9px, var(--obsidian) 11px, transparent 11px),
     linear-gradient(180deg, #fffaf6 0%, #e4d8cd 100%);
   border: 1.5px solid var(--obsidian);
   border-radius: 5px;
@@ -1339,8 +1339,8 @@ input[type="range"]::-moz-range-track {
   border-radius: 9999px;
   background: linear-gradient(
     90deg,
-    #fde047 0%,
-    var(--gold) var(--range-pct),
+    var(--ivory) 0%,
+    var(--ivory) var(--range-pct),
     rgb(251 246 241 / 0.14) var(--range-pct),
     rgb(251 246 241 / 0.14) 100%
   );
@@ -1351,7 +1351,7 @@ input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   background:
-    linear-gradient(90deg, transparent 9px, var(--gold) 9px, var(--gold) 11px, transparent 11px),
+    linear-gradient(90deg, transparent 9px, var(--obsidian) 9px, var(--obsidian) 11px, transparent 11px),
     linear-gradient(180deg, #fffaf6 0%, #e4d8cd 100%);
   border: 1.5px solid var(--obsidian);
   border-radius: 5px;
@@ -1390,9 +1390,16 @@ input[type="range"]::-moz-range-thumb {
   /* Diagram lines change opacity only, with no transition. */
   .flow-edge,
   .wave-bar,
-  .pulse-dot {
+  .pulse-dot,
+  .packet,
+  .flow-edge-run {
     animation: none !important;
     transition: none !important;
+  }
+
+  html[data-motion="on"] .flow-edge-run,
+  [data-motion="on"] .packet {
+    animation: none !important;
   }
 
   ::view-transition-old(*),
@@ -1553,8 +1560,8 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .queue-row[data-status="approve"] {
-    background: linear-gradient(90deg, rgb(255 107 74 / 0.11), transparent 68%);
-    box-shadow: inset 3px 0 0 var(--gold);
+    background: linear-gradient(90deg, rgb(251 246 241 / 0.06), transparent 68%);
+    box-shadow: inset 3px 0 0 var(--ivory);
   }
 
   .queue-icon {
@@ -1606,7 +1613,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .queue-status {
-    color: var(--gold);
+    color: var(--ivory);
     font-size: 12px;
   }
 
@@ -1767,10 +1774,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .scope-card:first-child {
-    border-color: rgb(255 107 74 / 0.42);
-    background:
-      radial-gradient(ellipse 90% 65% at 50% 0%, rgb(255 107 74 / 0.14), transparent 70%),
-      linear-gradient(180deg, #21130d 0%, var(--well) 100%);
+    border-color: rgb(251 246 241 / 0.14);
   }
 
   .scope-name {
@@ -2113,7 +2117,7 @@ input[type="range"]::-moz-range-thumb {
     left: calc(50% + 24px);
     width: calc(100% - 48px);
     height: 2px;
-    background: linear-gradient(90deg, rgb(253 224 71 / 0.65), rgb(255 107 74 / 0.5));
+    background: rgb(251 246 241 / 0.35);
   }
 
   .art-ads {
@@ -2148,8 +2152,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .art-bar[data-gold] {
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
-    box-shadow: 0 0 22px -4px rgb(255 107 74 / 0.6);
+    background: var(--ivory);
   }
 
   .art-strategy {
@@ -2194,8 +2197,8 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .art-quad[data-gold] {
-    border-color: rgb(255 107 74 / 0.5);
-    background: rgb(255 107 74 / 0.1);
+    border-color: rgb(251 246 241 / 0.35);
+    background: rgb(251 246 241 / 0.08);
   }
 
   .art-dot {
@@ -2212,8 +2215,7 @@ input[type="range"]::-moz-range-thumb {
     transform: translate(-50%, -50%);
     padding: 3px 10px;
     border-radius: 9999px;
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
-    box-shadow: 0 0 22px -4px rgb(255 107 74 / 0.6);
+    background: var(--ivory);
     color: var(--obsidian);
     font-size: 12px;
     font-weight: 600;
@@ -2300,7 +2302,7 @@ input[type="range"]::-moz-range-thumb {
     justify-self: start;
     padding: 2px 10px;
     border-radius: 9999px;
-    background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+    background: var(--ivory);
     color: var(--obsidian);
     font-size: 11px;
     font-weight: 600;

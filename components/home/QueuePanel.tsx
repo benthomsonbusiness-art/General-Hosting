@@ -74,9 +74,9 @@ export function QueuePanel() {
         <div className="flex items-center gap-2.5">
           <span
             aria-hidden
-            className={`h-2 w-2 rounded-full ${waitingCount > 0 ? "pulse-dot bg-gold shadow-[0_0_8px_#ff6b4a]" : "bg-cyan"}`}
+            className={`h-2 w-2 rounded-full ${waitingCount > 0 ? "pulse-dot bg-ivory" : "bg-cyan"}`}
           />
-          <span className="repo-path font-semibold">Today&apos;s queue</span>
+          <span className="repo-path font-semibold">Today&apos;s queue · Example</span>
         </div>
 
         <div className="flex items-center gap-3 text-[13px]">
@@ -90,7 +90,7 @@ export function QueuePanel() {
               />
             ))}
           </div>
-          <span className={waitingCount > 0 ? "font-mono text-[12px] font-medium text-gold" : "font-mono text-[12px] text-cyan"}>
+          <span className={waitingCount > 0 ? "font-mono text-[12px] font-medium text-ivory" : "font-mono text-[12px] text-cyan"}>
             {waitingCount > 0 ? `${waitingCount} waiting` : "All clear"}
           </span>
           {approvedIds.length > 0 ? (
@@ -115,7 +115,7 @@ export function QueuePanel() {
             <li key={item.id} className="border-b border-line last:border-b-0">
               <div className="queue-row" data-status={isDone ? "done" : "approve"}>
                 <span className="queue-icon" aria-hidden>
-                  <Icon size={18} strokeWidth={1.75} className={isDone ? "text-cyan" : "text-gold"} />
+                  <Icon size={18} strokeWidth={1.75} className={isDone ? "text-cyan" : "text-ivory"} />
                 </span>
 
                 <button

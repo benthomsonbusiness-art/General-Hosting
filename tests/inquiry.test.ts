@@ -307,5 +307,6 @@ test("header injection, Unicode line separators, BiDi overrides, and email delim
 test("practice query still maps", () => {
   assert.equal(practiceFromQuery("reminders"), "Appointment Reminders");
   assert.equal(practiceFromQuery("missed-calls"), "Missed Call Text-back");
-  assert.equal(practiceFromQuery(null), "Instant Booking");
+  assert.equal(practiceFromQuery(null), "Not Sure Yet");
+  assert.equal(practiceFromQuery("instant-booking"), "Instant Booking");
 });

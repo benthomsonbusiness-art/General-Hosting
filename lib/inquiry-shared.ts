@@ -57,7 +57,8 @@ export function practiceFromQuery(value: string | null | undefined): PracticeInt
   const normalized = (value ?? "").trim().toLowerCase();
   if (normalized === "reminders") return "Appointment Reminders";
   if (normalized === "missed-calls") return "Missed Call Text-back";
-  return "Instant Booking";
+  if (normalized === "instant" || normalized === "instant-booking" || normalized === "web-leads") return "Instant Booking";
+  return "Not Sure Yet";
 }
 
 export function isRecord(value: unknown): value is Record<string, unknown> {

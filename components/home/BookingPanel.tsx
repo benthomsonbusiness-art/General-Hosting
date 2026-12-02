@@ -44,15 +44,15 @@ export function BookingPanel() {
     <div className="repo-panel" role="region" aria-label="Example weekly DJ and event booking schedule">
       <div className="repo-bar justify-between">
         <span className="inline-flex items-center gap-2.5">
-          <Disc3 aria-hidden size={16} strokeWidth={1.75} className="text-gold" />
-          <span className="repo-path font-semibold">This week&apos;s bookings</span>
+          <Disc3 aria-hidden size={16} strokeWidth={1.75} className="text-ivory" />
+          <span className="repo-path font-semibold">This week&apos;s bookings · Example</span>
         </span>
         <div className="flex items-center gap-3">
           <span className="hidden items-end gap-[2px] sm:inline-flex" aria-hidden>
             {EQ_BARS.map((h, idx) => (
               <span
                 key={idx}
-                className="w-[2.5px] rounded-full bg-[linear-gradient(180deg,#fde047,#ff6b4a)]"
+                className="w-[2.5px] rounded-full bg-ivory"
                 style={{ height: `${h}px` }}
               />
             ))}
@@ -72,13 +72,13 @@ export function BookingPanel() {
             }`}
           >
             <div className="flex items-center justify-between font-mono text-[11px]">
-              <span className={ev.fresh ? "font-semibold text-gold" : "text-ivory"}>{ev.day}</span>
-              <span className={`h-1.5 w-1.5 rounded-full ${ev.fresh ? "bg-gold" : "bg-cyan"}`} />
+              <span className={ev.fresh ? "font-semibold text-ivory" : "text-ivory"}>{ev.day}</span>
+              <span className={`h-1.5 w-1.5 rounded-full ${ev.fresh ? "bg-ivory" : "bg-cyan"}`} />
             </div>
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[rgb(251_246_241_/_0.1)]">
               <div
                 className={`h-full rounded-full ${
-                  ev.fresh ? "bg-gold" : "bg-[linear-gradient(90deg,#fde047,#f97316)]"
+                  ev.fresh ? "bg-ivory" : "bg-[linear-gradient(90deg,#fde047,#f97316)]"
                 }`}
                 style={{ width: ev.barWidth }}
               />
@@ -92,12 +92,12 @@ export function BookingPanel() {
           <li
             key={event.day}
             className={`flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 ${
-              event.fresh ? "bg-[linear-gradient(90deg,rgb(255_107_74_/_0.1),transparent_75%)] shadow-[inset_3px_0_0_#ff6b4a]" : ""
+              event.fresh ? "bg-[linear-gradient(90deg,rgb(251_246_241_/_0.08),transparent_75%)] shadow-[inset_3px_0_0_#fbf6f1]" : ""
             }`}
           >
             <div className="flex min-w-0 items-center gap-3.5">
               <div className="grid w-12 shrink-0 rounded-[6px] border border-[rgb(251_246_241_/_0.12)] bg-[#170e09] py-1 text-center font-mono">
-                <span className={`text-[11px] font-semibold ${event.fresh ? "text-gold" : "text-ivory"}`}>
+                <span className={`text-[11px] font-semibold ${event.fresh ? "text-ivory" : "text-ivory"}`}>
                   {event.day}
                 </span>
                 <span className="text-[10px] text-muted">{event.time.replace(" p.m.", "p")}</span>
@@ -114,11 +114,11 @@ export function BookingPanel() {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12px] ${
                 event.fresh
-                  ? "border border-[rgb(255_107_74_/_0.45)] bg-[rgb(255_107_74_/_0.14)] font-semibold text-gold-hi"
+                  ? "border border-[rgb(251_246_241_/_0.28)] bg-[rgb(251_246_241_/_0.08)] font-semibold text-ivory"
                   : "border border-[rgb(251_246_241_/_0.14)] bg-[rgb(251_246_241_/_0.04)] text-ivory"
               }`}
             >
-              <Check aria-hidden size={12} strokeWidth={2.5} className={event.fresh ? "text-gold" : "text-cyan"} />
+              <Check aria-hidden size={12} strokeWidth={2.5} className={event.fresh ? "text-ivory" : "text-cyan"} />
               {event.state}
             </span>
           </li>

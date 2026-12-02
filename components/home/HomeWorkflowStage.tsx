@@ -24,18 +24,18 @@ export function HomeWorkflowStage({ items }: { items: WorkflowTabSlot[] }) {
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="hero-flow" className="h2">
-          How a missed booking turns into a full class
+          How each workflow runs
         </h2>
         <Link
           href={`/workflows/${current.id}`}
           className="text-link inline-flex min-h-11 items-center gap-1.5 text-[15px] text-ivory"
         >
           <span>Full breakdown</span>
-          <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} className="text-gold" />
+          <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} className="text-ivory" />
         </Link>
       </div>
 
-      <div role="tablist" aria-label="Choose a workflow" className="mt-6 flex gap-2.5 overflow-x-auto pb-1">
+      <div role="tablist" aria-label="Choose a workflow" className="mt-6 flex flex-wrap gap-2.5">
         {items.map((item, index) => {
           const selected = index === activeIndex;
           return (
@@ -45,11 +45,11 @@ export function HomeWorkflowStage({ items }: { items: WorkflowTabSlot[] }) {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveIndex(index)}
-              className="tab-chip min-h-11 shrink-0 px-4 text-[15px] font-semibold"
+              className="tab-chip min-h-11 px-4 text-[15px] font-semibold"
             >
               <span
                 aria-hidden
-                className={`font-mono text-[12px] ${selected ? "text-gold-ink" : "text-muted"}`}
+                className={`font-mono text-[12px] ${selected ? "text-ink" : "text-muted"}`}
               >
                 0{index + 1}
               </span>

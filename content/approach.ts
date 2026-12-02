@@ -57,6 +57,6 @@ export const APPROACH_FAQ: Faq[] = [
   },
   {
     q: "What does it cost?",
-    a: "The audit is a set price agreed up front. Setup is priced after the audit.",
+    a: "The audit is free. Setup and monthly care are set fees on this page. You can stop after the audit. There are no other fees.",
   },
 ];

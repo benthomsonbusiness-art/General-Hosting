@@ -175,7 +175,7 @@ function IndustryTabs({ industries, initial }: { industries: IndustryView[]; ini
               <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-[16px] text-ivory">
                 {current.hours.map((hour) => (
                   <li key={hour} className="flex items-start gap-2.5">
-                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ivory" />
                     <span>{hour}</span>
                   </li>
                 ))}
@@ -188,7 +188,7 @@ function IndustryTabs({ industries, initial }: { industries: IndustryView[]; ini
                       <MessageSquare aria-hidden size={13} strokeWidth={2} />
                       {SAMPLE_TEXT[current.slug].trigger}
                     </span>
-                    <span className="font-mono text-[11px] text-gold">You approve first</span>
+                    <span className="font-mono text-[11px] text-ivory">You approve first</span>
                   </div>
                   <p className="mt-2.5 text-[15.5px] leading-relaxed text-ivory">
                     {SAMPLE_TEXT[current.slug].draft}
@@ -210,7 +210,7 @@ function IndustryTabs({ industries, initial }: { industries: IndustryView[]; ini
                         aria-hidden
                         size={18}
                         strokeWidth={1.75}
-                        className="text-gold transition-transform group-hover:translate-x-1"
+                        className="text-ivory transition-transform group-hover:translate-x-1"
                       />
                     </Link>
                   </li>

@@ -10,35 +10,35 @@ export type Engagement = {
 };
 
 /**
- * PROPOSED structure, not yet confirmed by the owner. Edit it here only; every page reads
- * from this file. Visitors do not see the status flag. Never add dollar figures.
+ * Confirmed fees live as numbers in content/offer.ts. This file names the stages.
+ * Visitors do not see the status flag. Do not put a dollar amount in these strings.
  */
 export const ENGAGEMENTS: { status: "proposed" | "confirmed"; stages: Engagement[] } = {
-  status: "proposed",
+  status: "confirmed",
   stages: [
     {
       id: "workflow-audit",
       name: "Booking audit",
       shape: "1 to 2 weeks",
-      delivers: "We find where calls and leads slip through.",
-      pricing: "Request a booking audit",
-      href: "/how-it-works",
+      delivers: "Promotion. We identify where the business could use help. You can walk away.",
+      pricing: "Free",
+      href: "/pricing",
     },
     {
       id: "build-and-deploy",
       name: "Setup",
       shape: "2 to 4 weeks",
       delivers: "We set it up in your tools and test it with your office.",
-      pricing: "Priced after the audit",
-      href: "/how-it-works",
+      pricing: "One setup fee",
+      href: "/pricing",
     },
     {
       id: "retained-operations",
       name: "Ongoing care",
       shape: "Monthly",
       delivers: "We keep it running and make changes you ask for.",
-      pricing: "Priced after the audit",
-      href: "/how-it-works",
+      pricing: "Monthly",
+      href: "/pricing",
     },
   ],
 };

@@ -26,7 +26,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm() {
   return (
-    <Suspense fallback={<InquiryFields initialPractice="Instant Booking" />}>
+    <Suspense fallback={<InquiryFields initialPractice="Not Sure Yet" />}>
       <InquiryFromQuery />
     </Suspense>
   );
