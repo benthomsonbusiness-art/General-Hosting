@@ -64,13 +64,13 @@ export default function HomePage() {
         <div className="wrap relative z-10 py-10 lg:py-16">
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <h1 className="display max-w-[14ch]">
-                <span className="mb-3 block font-mono text-[0.55em] font-medium tracking-normal">6:15 p.m.</span>
-                Missed call. Approve the text.
+              <h1 className="display max-w-[16ch]">
+                AI does the busywork. <span className="text-gold">You stay in the loop.</span>
               </h1>
               <p className="lead mt-5 max-w-[38rem] text-muted">
-                The class is running. This caller still needs a spot. A short draft is on your phone, and nothing
-                sends until you tap Approve.
+                We help gyms, fitness studios, and service businesses book more clients. Missed calls get a text back,
+                website leads get booked, and classes or appointments get reminded. You approve every text from your
+                phone.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link href={CTA_HREF} className="btn btn-primary">
@@ -81,7 +81,9 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="mt-6 font-mono text-[15px] text-ivory">{APPROVAL_RULE}</p>
-              <p className="mt-2 text-[14px] text-muted">Built for gyms, studios, and service businesses.</p>
+              <p className="mt-2 text-[14px] text-muted">
+                Built for gyms, niche studios, recruiting, entertainment, landscaping, and home services.
+              </p>
             </div>
 
             <div className="min-w-0 lg:col-span-5">
