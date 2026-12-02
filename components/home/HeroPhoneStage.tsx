@@ -32,14 +32,16 @@ const ROSTER_SLOTS = Array.from({ length: 12 }, (_, idx) => idx);
  */
 export function HeroPhoneStage() {
   const [optionIndex, setOptionIndex] = useState(0);
-  const [approved, setApproved] = useState(false);
+  const [step, setStep] = useState<"draft" | "approved" | "booked">("draft");
+  const approved = step !== "draft";
   const gradId = `hero-wave-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const option = OPTIONS[optionIndex];
   const filledCount = optionIndex === 0 ? 12 : 11;
 
   return (
-    <div className="hero-phone" role="region" aria-label="Missed call text-back console">
+    <div className="hero-phone" role="region" aria-label="Missed call text-back demo">
+      <p className="mb-3 text-[13px] font-medium text-ivory">Interactive example. No text is sent.</p>
       <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5 text-[13px]">
         <span className="inline-flex items-center gap-2 font-medium text-ivory">
           <span
@@ -128,10 +130,10 @@ export function HeroPhoneStage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setApproved(true)}
+              onClick={() => setStep("approved")}
               className="copper-key min-h-11 flex-1 px-4 py-2.5 text-[14px] font-semibold"
             >
-              Approve text
+              Approve sample reply
             </button>
             <button
               type="button"
@@ -141,15 +143,22 @@ export function HeroPhoneStage() {
               Other times
             </button>
           </div>
+        ) : step === "approved" ? (
+          <div className="space-y-2 border-t border-line pt-3.5">
+            <p className="text-sm text-ivory">You approved the draft. The caller now chooses a time.</p>
+            <button type="button" onClick={() => setStep("booked")} className="tab-chip min-h-11 px-3.5 text-sm">
+              Show caller reply and booking
+            </button>
+          </div>
         ) : (
           <div className="space-y-2.5 border-t border-line pt-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-block rounded-[8px] border border-[rgb(251_246_241_/_0.12)] bg-[rgb(251_246_241_/_0.07)] px-3 py-1.5 text-[13.5px] text-ivory">
-                “{option.reply}”
+                Caller replies: “{option.reply}”
               </span>
               <button
                 type="button"
-                onClick={() => setApproved(false)}
+                onClick={() => setStep("draft")}
                 className="inline-flex min-h-9 items-center gap-1.5 text-[12.5px] text-muted hover:text-ivory"
               >
                 <RotateCcw aria-hidden size={13} strokeWidth={1.75} />

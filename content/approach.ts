@@ -1,3 +1,5 @@
+import { MONTHLY_MAINTENANCE_PRICE, WORKFLOW_START_PRICE } from "./engagements.ts";
+
 export type Faq = { q: string; a: string };
 
 export const PRINCIPLES: { title: string; short: string }[] = [
@@ -49,14 +51,22 @@ export const APPROACH_FAQ: Faq[] = [
   },
   {
     q: "How much of my time does it take?",
-    a: "A couple of short calls in the audit, then someone to approve texts while we test.",
+    a: "We start with a short conversation about how you book today. If you go ahead with setup, someone on your team approves test messages before launch.",
   },
   {
     q: "What if it doesn't work for us?",
     a: "Your office keeps working the old way while we test, so nothing is lost.",
   },
   {
+    q: "Can I keep my phone number and booking software?",
+    a: "Tell us what you use today. In the free audit, we check which tools and numbers can stay in place and flag any changes before quoting setup.",
+  },
+  {
+    q: "What if nobody is free to approve a reply?",
+    a: "Choose who gets the approval, such as the owner or front desk. In the missed-call example, unanswered drafts are flagged for a callback after ten minutes. We agree on the handoff with you during setup.",
+  },
+  {
     q: "What does it cost?",
-    a: "The audit is a set price agreed up front. Setup is priced after the audit.",
+    a: "The booking audit is free. Small workflows start at " + WORKFLOW_START_PRICE + ". You get a setup quote before you decide. Ongoing maintenance and routine changes are " + MONTHLY_MAINTENANCE_PRICE + " per month.",
   },
 ];

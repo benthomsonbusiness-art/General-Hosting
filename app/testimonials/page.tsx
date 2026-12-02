@@ -83,8 +83,9 @@ export default function TestimonialsPage() {
         <section data-surface="dark" aria-labelledby="tools-strip" className="border-t border-line bg-forest">
           <div className="wrap py-14 lg:py-20">
             <h2 id="tools-strip" className="h3">
-              Works with the software your office runs today
+              Example integrations
             </h2>
+            <p className="mt-3 text-muted">Tell us what you use now. We’ll check compatibility during the free audit.</p>
             <ul className="mt-6 flex flex-wrap gap-3">
               {tools.map((app) => (
                 <li
