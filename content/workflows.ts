@@ -122,7 +122,7 @@ const OWNED = "It runs in your own accounts. Everything we set up belongs to you
 
 function claude(
   id: string,
-  does = "Reads only what this step hands it and answers in fixed fields. Its version is pinned in your code and tested before any update.",
+  does = "Reads only what this step hands it and answers in fixed fields. We test the model and its settings as part of your workflow setup.",
 ): Attachment {
   return {
     id,
@@ -141,11 +141,11 @@ export const WORKFLOWS: Workflow[] = [
     id: "missed-call-text-back",
     title: "Missed call text-back",
     trigger: "Someone calls while you're coaching or with a client",
-    outcome: "A text back in minutes with open times on your calendar",
+    outcome: "A draft reply with open times from your calendar",
     summary:
       "When you miss a call, Temporant drafts a reply with two open times. Approve it from your phone to send it. When the caller picks a time, that spot is held on your calendar.",
     metaDescription:
-      "When you miss a call, the caller gets a text back in minutes with two open times on your calendar. You approve it from your phone in a single tap.",
+      "After a missed call, the workflow prepares a draft with open booking times from your calendar. Your team approves each text before it goes out.",
     services: ["missed-calls"],
     industries: ALL_INDUSTRIES,
     ownership: OWNED,

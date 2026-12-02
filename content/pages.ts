@@ -2,7 +2,7 @@
 
 export const HOME = {
   metaDescription:
-    "Temporant helps gyms, studios and service businesses book more clients: missed calls get a text back, web leads get booked and classes get reminders.",
+    "Temporant builds and maintains n8n and Zapier workflows for missed calls, web inquiries, and appointment reminders for gyms and service businesses.",
   problems: [
     { q: "Calls missed while you're coaching a class or with a client", workflowId: "missed-call-text-back" },
     { q: "Website leads that wait hours for an answer", workflowId: "web-lead-booking" },
@@ -25,8 +25,8 @@ export const CTA = {
 
 export const SERVICES_HUB = {
   metaDescription:
-    "Three booking tools for gyms, studios and service businesses: text back missed calls, book web leads fast and send class or appointment reminders.",
-  dek: "Three simple tools that keep your calendar full.",
+    "Explore three booking workflows Temporant can build in n8n or Zapier for gyms, studios, and service businesses: missed calls, web leads, and reminders.",
+  dek: "We build booking and follow-up workflows in n8n or Zapier around the tools your business uses.",
 };
 
 export const INDUSTRIES_HUB = {
@@ -37,9 +37,9 @@ export const INDUSTRIES_HUB = {
 
 export const WORKFLOWS_PAGE = {
   metaDescription:
-    "See how each booking tool works: missed call text-back, instant booking for website leads and class or appointment reminders. You approve every text.",
+    "See example booking and follow-up workflows for missed calls, web inquiries, and appointment reminders. Your team approves messages before sending.",
   title: "See how each one works",
-  dek: "Three tools. You approve every text.",
+  dek: "Examples of workflows we can build in n8n or Zapier. Your team approves messages before sending.",
   listHeading: "The three workflows",
   open: "Open this workflow",
   stubs: {
@@ -57,7 +57,7 @@ export const WORKFLOWS_PAGE = {
   steps: {
     heading: "Step by step",
     check: "Guardrail:",
-    alternatives: "Also works with:",
+    alternatives: "Other tools to check:",
     uses: "Uses:",
   },
   exits: {
@@ -82,7 +82,7 @@ export const ABOUT = {
     "Temporant is based in Morristown, New Jersey and helps gyms, studios and service businesses book more clients with simple texts you approve first.",
   dek: "We help gyms, studios and service businesses book more of the people who reach out.",
   founder:
-    "Every missed call and new inquiry deserves a quick, real answer. We set up simple tools that draft the reply from your real schedule, and you approve every text before it goes out.",
+    "Every missed call and new inquiry deserves a quick, real answer. We build workflows in n8n or Zapier that use your schedule to draft replies. Your team approves each text before it goes out.",
   where: "Based in Morristown, New Jersey. Working with gyms and service businesses in person and remotely.",
 };
 
@@ -111,6 +111,6 @@ export const TESTIMONIALS_PAGE = {
 
 export const HOW_IT_WORKS = {
   metaDescription:
-    "How it works: three simple booking tools for gyms and service businesses, set up in four clear steps from your first booking audit to team handover.",
-  statement: "Three tools. Four steps. You approve every text.",
+    "See how Temporant audits, builds, and tests your custom booking workflow in n8n or Zapier, then hands it over to your team with an ongoing care option.",
+  statement: "We check how you book today, build and test the workflow in n8n or Zapier, then hand it over to your team.",
 };
