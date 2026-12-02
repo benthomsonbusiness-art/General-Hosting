@@ -143,7 +143,7 @@ export const WORKFLOWS: Workflow[] = [
     trigger: "Someone calls while you're coaching or with a client",
     outcome: "A text back in minutes with open times on your calendar",
     summary:
-      "When you miss a call, the caller gets a text back in minutes with two times you're free. You approve the text from your phone with one tap, and the spot is held on your calendar.",
+      "When you miss a call, Temporant drafts a reply with two open times. Approve it from your phone to send it. When the caller picks a time, that spot is held on your calendar.",
     metaDescription:
       "When you miss a call, the caller gets a text back in minutes with two open times on your calendar. You approve it from your phone in a single tap.",
     services: ["missed-calls"],

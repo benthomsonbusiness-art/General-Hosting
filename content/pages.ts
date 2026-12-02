@@ -88,11 +88,13 @@ export const ABOUT = {
 
 export const CONTACT = {
   metaDescription:
-    "Tell Temporant where bookings slip: missed calls during classes or jobs, slow replies to web leads or no-shows. Request a booking audit on this page.",
+    "Tell Temporant where bookings slip: missed calls during classes or jobs, slow replies to web leads or no-shows. Request a free booking audit.",
   dek: "Tell us what kind of business you run, what calendar or software you use, and where bookings slip.",
-  guidance: "",
-  next: ["Ben reads every note.", "If it's a fit, we'll walk through your calls and bookings together."],
-  offline: "Form delivery is not connected yet.",
+  next: [
+    "Ben will ask how you handle calls, new leads, and appointments today.",
+    "You’ll get a recommendation on what to fix first and a setup quote if there’s a fit.",
+    "The audit is free. You decide whether to go ahead with setup.",
+  ],
 };
 
 export const SEARCH_PAGE = {
@@ -102,7 +104,7 @@ export const SEARCH_PAGE = {
 
 export const TESTIMONIALS_PAGE = {
   metaDescription:
-    "What gyms, event companies and service businesses say after Temporant set up their booking: faster replies, fewer no-shows and hours saved weekly.",
+    "Read how Blessinger Entertainment uses Temporant to handle booking and calendar scheduling, with examples of the software a booking workflow can use.",
   dek: "What clients say.",
   empty: "Client stories will appear here soon. Request an audit to walk through how it works.",
 };

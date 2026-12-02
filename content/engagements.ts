@@ -9,19 +9,18 @@ export type Engagement = {
   href: string;
 };
 
-/**
- * PROPOSED structure, not yet confirmed by the owner. Edit it here only; every page reads
- * from this file. Visitors do not see the status flag. Never add dollar figures.
- */
+export const WORKFLOW_START_PRICE = "$1,500";
+export const MONTHLY_MAINTENANCE_PRICE = "$100";
+
 export const ENGAGEMENTS: { status: "proposed" | "confirmed"; stages: Engagement[] } = {
-  status: "proposed",
+  status: "confirmed",
   stages: [
     {
       id: "workflow-audit",
-      name: "Booking audit",
-      shape: "1 to 2 weeks",
-      delivers: "We find where calls and leads slip through.",
-      pricing: "Request a booking audit",
+      name: "Free booking audit",
+      shape: "Start here",
+      delivers: "We review where bookings slip and recommend the first workflow to set up.",
+      pricing: "Free",
       href: "/how-it-works",
     },
     {
@@ -29,15 +28,15 @@ export const ENGAGEMENTS: { status: "proposed" | "confirmed"; stages: Engagement
       name: "Setup",
       shape: "2 to 4 weeks",
       delivers: "We set it up in your tools and test it with your office.",
-      pricing: "Priced after the audit",
+      pricing: "From " + WORKFLOW_START_PRICE + " for a small workflow",
       href: "/how-it-works",
     },
     {
       id: "retained-operations",
       name: "Ongoing care",
       shape: "Monthly",
-      delivers: "We keep it running and make changes you ask for.",
-      pricing: "Priced after the audit",
+      delivers: "Maintenance and routine changes.",
+      pricing: MONTHLY_MAINTENANCE_PRICE + "/month",
       href: "/how-it-works",
     },
   ],

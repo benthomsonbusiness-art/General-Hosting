@@ -95,6 +95,7 @@ export function ScopeSteps() {
               </div>
             </div>
             <h3 className="scope-name">{stage.name}</h3>
+            <p className="mt-2 font-semibold text-gold">{stage.pricing}</p>
             <p className="scope-line">{stage.delivers}</p>
           </li>
         );

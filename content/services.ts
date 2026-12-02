@@ -1,3 +1,4 @@
+import { CTA_HREF, CTA_LABEL } from "../lib/site.ts";
 import type { Faq } from "./approach.ts";
 
 export type Photo = { src: string; alt: string; position: string };
@@ -26,7 +27,7 @@ const SETUP: Service["steps"] = [
   { title: "Go live", body: "It's yours" },
 ];
 
-const CTA = { label: "Request a booking audit", href: "/contact" };
+const CTA = { label: CTA_LABEL, href: CTA_HREF };
 
 export const SERVICES: Service[] = [
   {

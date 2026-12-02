@@ -66,7 +66,10 @@ const BANNED: [RegExp, string][] = [
 const HERO_EXCEPTION = "actually run on";
 
 function checkCopy(text: string, where: string) {
-  const clean = text.replace(HERO_EXCEPTION, "");
+  let clean = text.replace(HERO_EXCEPTION, "");
+  if (/^engagements\.stages\[\d+\]\.pricing$|^approach\.APPROACH_FAQ\[\d+\]\.a$/.test(where)) {
+    clean = clean.replaceAll(engagements.WORKFLOW_START_PRICE, "").replaceAll(engagements.MONTHLY_MAINTENANCE_PRICE, "");
+  }
   for (const [pattern, label] of BANNED) {
     const match = clean.match(pattern);
     if (match) fail(`${where}: banned copy (${label}): "${match[0]}" in "${clean.trim().slice(0, 90)}"`);

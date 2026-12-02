@@ -16,5 +16,5 @@ export const PREVIEW_HOSTS = [
   "valentini-next.benthomsonbusiness.workers.dev",
 ] as const;
 
-export const CTA_LABEL = "Request a booking audit";
+export const CTA_LABEL = "Request a free booking audit";
 export const CTA_HREF = "/contact";

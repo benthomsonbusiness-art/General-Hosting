@@ -2,6 +2,7 @@
 
 import { ArrowRight, TrendingUp } from "lucide-react";
 import Link from "next/link";
+import { CTA_LABEL } from "@/lib/site";
 import { useState, type CSSProperties } from "react";
 
 type BusinessPreset = {
@@ -24,6 +25,8 @@ const CURRENCY = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 0,
 });
 
+const RECOVERY_RATE = 0.35;
+const MINUTES_PER_LEAD = 7;
 const METER_SEGMENTS = Array.from({ length: 20 }, (_, i) => i);
 
 /**
@@ -42,22 +45,22 @@ export function LeadLeakCalculator() {
   }
 
   const monthlyLeads = Math.round(missedPerWeek * 4.33);
-  const rescuedBookings = Math.max(1, Math.round(monthlyLeads * 0.35));
+  const rescuedBookings = Math.round(monthlyLeads * RECOVERY_RATE);
   const monthlyValue = rescuedBookings * bookingValue;
-  const hoursSaved = Math.max(2, Math.round((monthlyLeads * 7) / 60));
+  const hoursSaved = Math.round((monthlyLeads * MINUTES_PER_LEAD) / 60);
   const formattedValue = CURRENCY.format(bookingValue);
   const formattedMonthly = CURRENCY.format(monthlyValue);
   const auditHref = `/contact?practice=missed-calls&trade=${preset.slug}&missed=${missedPerWeek}`;
 
-  const missedPct = Math.round(((missedPerWeek - 1) / (35 - 1)) * 100);
+  const missedPct = Math.round((missedPerWeek / 35) * 100);
   const ticketPct = Math.round(((bookingValue - 100) / (3500 - 100)) * 100);
-  const activeBars = Math.min(20, Math.max(2, Math.round((rescuedBookings / 53) * 20)));
+  const activeBars = Math.min(20, Math.round((rescuedBookings / 53) * 20));
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <h2 id="calculator" className="h2 max-w-[18ch]">
-          What missed bookings cost each month
+          What could recovered bookings be worth?
         </h2>
 
         <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Business type">
@@ -90,7 +93,7 @@ export function LeadLeakCalculator() {
             <input
               id="calc-missed"
               type="range"
-              min={1}
+              min={0}
               max={35}
               step={1}
               value={missedPerWeek}
@@ -128,7 +131,7 @@ export function LeadLeakCalculator() {
         <div className="flex items-center justify-between gap-3 border-b border-line pb-4 text-[12.5px]">
           <span className="inline-flex items-center gap-2 font-mono text-ivory">
             <TrendingUp aria-hidden size={15} className="text-gold" />
-            Monthly recovery estimate
+            Illustrative monthly estimate
           </span>
           <span className="font-mono text-muted tabular-nums">{monthlyLeads} leads / mo</span>
         </div>
@@ -138,7 +141,7 @@ export function LeadLeakCalculator() {
             <p className="font-mono text-3xl font-semibold text-ivory tabular-nums sm:text-4xl">
               ~{rescuedBookings}
             </p>
-            <p className="mt-1 text-[13.5px] text-muted">bookings kept a month</p>
+            <p className="mt-1 text-[13.5px] text-muted">additional bookings</p>
           </div>
           <div className="rounded-[8px] border border-[rgb(251_246_241_/_0.1)] bg-[#0b0604] p-3.5">
             <p className="font-mono text-3xl font-semibold text-ivory tabular-nums sm:text-4xl">
@@ -150,7 +153,7 @@ export function LeadLeakCalculator() {
 
         <div className="mt-5 rounded-[10px] border border-[rgb(255_107_74_/_0.32)] bg-[linear-gradient(180deg,#20120c,#0e0805)] p-4">
           <div className="flex items-baseline justify-between gap-2">
-            <p className="text-[13.5px] text-muted">Monthly bookings recovered</p>
+            <p className="text-[13.5px] text-muted">Potential booking value</p>
             <span className="font-mono text-[11.5px] text-cyan">{preset.label}</span>
           </div>
           <p className="mt-1 font-mono text-3xl font-semibold text-gold tabular-nums sm:text-4xl">
@@ -172,11 +175,16 @@ export function LeadLeakCalculator() {
           </div>
         </div>
 
+        <p className="mt-4 text-sm text-muted">
+          This scenario assumes {RECOVERY_RATE * 100}% of missed leads book and each lead takes {MINUTES_PER_LEAD} fewer minutes to handle.
+          Potential booking value equals estimated bookings times the value you entered, before costs.
+        </p>
+
         <Link
           href={auditHref}
           className="copper-key mt-6 flex min-h-12 w-full items-center justify-center gap-2 px-4 text-[15px] font-semibold"
         >
-          <span>Request a booking audit</span>
+          <span>{CTA_LABEL}</span>
           <ArrowRight aria-hidden size={17} strokeWidth={2} />
         </Link>
       </div>
