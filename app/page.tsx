@@ -85,7 +85,7 @@ export default function HomePage() {
             </figcaption>
             <ol className="booking-path">
               <li>
-                <div className="booking-beat"><PhoneMissed aria-hidden size={18} /><h2>Missed call</h2></div>
+                <div className="booking-beat"><PhoneMissed aria-hidden size={18} /><span>Missed call</span></div>
                 <div className="booking-fragment booking-voicemail">
                   <div className="booking-wave" aria-hidden>
                     {[11, 19, 28, 16, 35, 43, 26, 17, 31, 22, 15, 8].map((height, i) => (
@@ -96,16 +96,16 @@ export default function HomePage() {
                 </div>
               </li>
               <li>
-                <div className="booking-beat"><MessageCircle aria-hidden size={18} /><h2>Follow-up</h2></div>
+                <div className="booking-beat"><MessageCircle aria-hidden size={18} /><span>Follow-up</span></div>
                 <div className="booking-fragment booking-followup">
                   <p>“We have a spot tomorrow at 6 a.m. Does that work?”</p>
                   <span><Check size={15} aria-hidden /> Owner approves before sending</span>
                 </div>
               </li>
               <li>
-                <div className="booking-beat"><CalendarCheck aria-hidden size={18} /><h2>Booked</h2></div>
+                <div className="booking-beat"><CalendarCheck aria-hidden size={18} /><span>Booked</span></div>
                 <div className="booking-fragment booking-confirmation">
-                  <p>Caller chooses 6 a.m.</p>
+                  <p>Caller chooses 6 a.m. Your team confirms the hold.</p>
                   <div>
                     <span>Tomorrow · 6:00 a.m.</span>
                     <strong>Strength intro</strong>
