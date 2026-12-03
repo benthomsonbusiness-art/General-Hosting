@@ -103,11 +103,12 @@ function requestHost(request: Request): string {
 
 function isAllowedHost(host: string, request: Request): boolean {
   if ((SITE_HOSTS as readonly string[]).includes(host)) return true;
+  if (process.env.NODE_ENV === "production") return false;
   if ((PREVIEW_HOSTS as readonly string[]).includes(host)) return true;
   if (extraHosts().includes(host)) return true;
   if (host === "localhost" || host === "127.0.0.1" || host === "[::1]") {
-    // Loopback is a development origin. To test a local production build, set ALLOWED_ORIGINS.
-    return process.env.NODE_ENV !== "production";
+    // Production origins were restricted above.
+    return true;
   }
   const current = requestHost(request);
   return current !== "" && current === host;
@@ -122,6 +123,7 @@ function requestSourceAllowed(request: Request): boolean {
   if (origin) {
     try {
       const url = new URL(origin);
+      if (process.env.NODE_ENV === "production" && (url.protocol !== "https:" || url.port)) return false;
       return isAllowedHost(url.hostname.toLowerCase(), request);
     } catch {
       return false;
@@ -132,6 +134,7 @@ function requestSourceAllowed(request: Request): boolean {
   if (referer) {
     try {
       const url = new URL(referer);
+      if (process.env.NODE_ENV === "production" && (url.protocol !== "https:" || url.port)) return false;
       return isAllowedHost(url.hostname.toLowerCase(), request);
     } catch {
       return false;
@@ -139,13 +142,6 @@ function requestSourceAllowed(request: Request): boolean {
   }
 
   return true;
-}
-
-function redactSecrets(text: string): string {
-  return text
-    .replace(/Bearer\s+[A-Za-z0-9._-]+/gi, "Bearer [REDACTED]")
-    .replace(/\bre_[A-Za-z0-9_]{8,}/g, "re_[REDACTED]")
-    .replace(/(https?:\/\/[^\s?#]+)\?[^\s#]*/gi, "$1?[REDACTED]");
 }
 
 function safeWebhookUrl(raw: string): URL {
@@ -225,20 +221,19 @@ async function sendWithResend(inquiry: Inquiry): Promise<void> {
       from,
       to: [to],
       reply_to: inquiry.email,
-      subject: `Inquiry — ${inquiry.practice} — ${inquiry.companyRole}`,
+      subject: `Inquiry - ${inquiry.practice} - ${inquiry.companyRole}`,
       text: inquiryText(inquiry),
     }),
   });
 
   if (!response.ok) {
-    const detail = redactSecrets(await response.text());
-    throw new Error(`Resend responded ${response.status}: ${detail.slice(0, 240)}`);
+    throw new Error(`Resend responded ${response.status}`);
   }
 }
 
 async function verifyTurnstile(token: unknown, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
+  if (!secret) return process.env.NODE_ENV !== "production";
   if (typeof token !== "string" || token.trim().length === 0 || token.length > 2048) {
     return false;
   }
@@ -254,8 +249,11 @@ async function verifyTurnstile(token: unknown, ip: string): Promise<boolean> {
       body: body.toString(),
     });
     if (!response.ok) return false;
-    const data = (await response.json()) as { success?: unknown };
-    return data.success === true;
+    const data = (await response.json()) as { success?: unknown; hostname?: unknown; action?: unknown };
+    if (data.success !== true) return false;
+    if (process.env.NODE_ENV !== "production") return true;
+    return typeof data.hostname === "string" &&
+      (SITE_HOSTS as readonly string[]).includes(data.hostname) && data.action === "inquiry";
   } catch {
     return false;
   }
@@ -381,6 +379,9 @@ async function readPayload(request: Request, form: boolean): Promise<unknown> {
 }
 
 async function processInquiry(request: Request, form: boolean): Promise<Outcome> {
+  if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_INQUIRY_LIVE !== "1") {
+    return { status: 503, body: { ok: false, error: INQUIRY_OFFLINE_ERROR } };
+  }
   if (!requestSourceAllowed(request)) {
     return {
       status: 403,
@@ -423,6 +424,12 @@ async function processInquiry(request: Request, form: boolean): Promise<Outcome>
     };
   }
 
+  if (process.env.NODE_ENV === "production" && (!process.env.TURNSTILE_SECRET_KEY ||
+    !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ||
+    (!process.env.WEBHOOK_URL && !process.env.RESEND_API_KEY))) {
+    return { status: 503, body: { ok: false, error: INQUIRY_OFFLINE_ERROR } };
+  }
+
   if (!(await verifyTurnstile(payload[TURNSTILE_FIELD], ip))) {
     return {
       status: 403,
@@ -458,10 +465,8 @@ async function processInquiry(request: Request, form: boolean): Promise<Outcome>
   const failures: string[] = [];
   for (const result of results) {
     if (result.status === "rejected") {
-      const rawReason = result.reason instanceof Error ? result.reason.message : "Delivery failed";
-      const safeReason = redactSecrets(rawReason);
-      failures.push(safeReason);
-      console.error("[inquiry] delivery failed", safeReason);
+      failures.push("delivery_failed");
+      console.error("[inquiry] delivery failed");
     }
   }
   const detail = failures.length > 0 ? failures.join("; ").slice(0, 500) : null;

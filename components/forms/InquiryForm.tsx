@@ -22,6 +22,15 @@ const FIELD_ORDER: InquiryField[] = ["fullName", "email", "companyRole", "practi
 const FALLBACK_ERROR = "The inquiry could not be sent.";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 
+type Turnstile = {
+  render(element: HTMLElement, options: Record<string, unknown>): string;
+  reset(id: string): void;
+  remove(id: string): void;
+};
+function turnstile(): Turnstile | undefined {
+  return (window as Window & { turnstile?: Turnstile }).turnstile;
+}
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm() {
@@ -84,6 +93,25 @@ function InquiryFields({
   const [receivedName, setReceivedName] = useState("");
   const [practice, setPractice] = useState<PracticeInterest>(initialPractice);
   const thanksRef = useRef<HTMLHeadingElement>(null);
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const [verificationReady, setVerificationReady] = useState(!TURNSTILE_SITE_KEY);
+
+  function renderVerification() {
+    const api = turnstile();
+    if (!api || !widgetRef.current || widgetId.current !== null) return;
+    widgetId.current = api.render(widgetRef.current, {
+      sitekey: TURNSTILE_SITE_KEY, theme: "light", action: "inquiry",
+      callback: () => setVerificationReady(true),
+      "expired-callback": () => setVerificationReady(false),
+      "error-callback": () => setVerificationReady(false),
+    });
+  }
+
+  useEffect(() => () => {
+    if (widgetId.current !== null) turnstile()?.remove(widgetId.current);
+    widgetId.current = null;
+  }, []);
 
   useEffect(() => {
     if (status === "success") thanksRef.current?.focus();
@@ -110,6 +138,10 @@ function InquiryFields({
     if (submitting.current) return;
 
     const form = event.currentTarget;
+    if (!verificationReady) {
+      setFormError("Please complete the verification before sending.");
+      return;
+    }
     const data = new FormData(form);
     const parsed = validateInquiry({
       fullName: String(data.get("fullName") ?? ""),
@@ -165,6 +197,10 @@ function InquiryFields({
       setStatus("error");
     } finally {
       submitting.current = false;
+      if (TURNSTILE_SITE_KEY && widgetId.current !== null) {
+        setVerificationReady(false);
+        if (widgetRef.current) turnstile()?.reset(widgetId.current);
+      }
     }
   }
 
@@ -184,7 +220,7 @@ function InquiryFields({
   return (
     <form method="post" action="/api/inquiry" noValidate onSubmit={onSubmit} aria-busy={sending} className="relative">
       {TURNSTILE_SITE_KEY ? (
-        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={renderVerification} onError={() => setVerificationReady(false)} />
       ) : null}
 
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -278,7 +314,8 @@ function InquiryFields({
 
       {TURNSTILE_SITE_KEY ? (
         <div className="mt-6">
-          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light" />
+          <div ref={widgetRef} />
+          <noscript>Verification requires JavaScript. Email inquiries@temporant.com instead.</noscript>
         </div>
       ) : null}
 
@@ -288,8 +325,8 @@ function InquiryFields({
         ) : null}
       </div>
 
-      <button type="submit" aria-disabled={sending} className="btn btn-primary mt-8 w-full sm:w-auto">
-        {sending ? "Sending…" : CTA_LABEL}
+      <button type="submit" disabled={sending || !verificationReady} className="btn btn-primary mt-8 w-full sm:w-auto">
+        {sending ? "Sending." : CTA_LABEL}
       </button>
     </form>
   );

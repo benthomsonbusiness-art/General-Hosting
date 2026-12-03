@@ -52,8 +52,8 @@ export async function tooManyStored(ip: string, limit: number, windowMs: number)
       .bind(hash, since)
       .first<{ n: number }>();
     return (row?.n ?? 0) >= limit;
-  } catch (error) {
-    console.error("[inquiry] rate lookup failed", error instanceof Error ? error.message : "");
+  } catch {
+    console.error("[inquiry] rate lookup failed");
     return false;
   }
 }
@@ -79,8 +79,8 @@ export async function storeInquiry(inquiry: Inquiry, ip: string): Promise<string
       )
       .run();
     return id;
-  } catch (error) {
-    console.error("[inquiry] store failed", error instanceof Error ? error.message : "");
+  } catch {
+    console.error("[inquiry] store failed");
     return null;
   }
 }
@@ -97,7 +97,7 @@ export async function markInquiry(
       ?.prepare("UPDATE inquiries SET delivery_status = ?, delivery_detail = ? WHERE id = ?")
       .bind(status, detail, id)
       .run();
-  } catch (error) {
-    console.error("[inquiry] status update failed", error instanceof Error ? error.message : "");
+  } catch {
+    console.error("[inquiry] status update failed");
   }
 }

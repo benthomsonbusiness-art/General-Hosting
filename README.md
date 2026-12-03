@@ -4,7 +4,7 @@ Multi-page site for Temporant: booking automation for service businesses (missed
 
 Copy lives in `content/`. `npm run check` validates it (also runs before every build), `npm test` covers the run state machine and the inquiry API. After changing a photo, run `node scripts/resize-images.mjs` and update `lib/image-loader.ts`. Node 22.18 or newer is required.
 
-The photographs in `public/images/hero-architecture.jpg` and `public/images/systems-geometry.jpg` are 1280×720. They need replacements around 2560px wide before they are used full-bleed on large screens. Do not upscale the current files.
+The photographs in `public/images/hero-architecture.jpg` and `public/images/systems-geometry.jpg` are 1280x720. They need replacements around 2560px wide before they are used full-bleed on large screens. Do not upscale the current files.
 
 ## Brand files
 
@@ -24,11 +24,11 @@ The route requires `Content-Type: application/json`. It allows a missing `Origin
 
 Environment variables:
 
-- `WEBHOOK_URL` — receives each inquiry as JSON
-- `RESEND_API_KEY` — Resend API key
-- `RESEND_FROM` — required when `RESEND_API_KEY` is set
-- `IP_HASH_SALT` — optional, enables the durable rate check when D1 is bound
-- `INQUIRY_TO` or `RESEND_TO` — required when `RESEND_API_KEY` is set
+- `WEBHOOK_URL` - receives each inquiry as JSON
+- `RESEND_API_KEY` - Resend API key
+- `RESEND_FROM` - required when `RESEND_API_KEY` is set
+- `IP_HASH_SALT` - optional, enables the durable rate check when D1 is bound
+- `INQUIRY_TO` or `RESEND_TO` - required when `RESEND_API_KEY` is set
 
 In development, a valid inquiry is accepted when no delivery channel is configured. In production, that case returns 503 and the form shows the inquiry email.
 
@@ -36,4 +36,4 @@ For local development, put the values in `.env.local`. `.gitignore` already igno
 
 ## Legal pages
 
-`/privacy` and `/terms` are placeholders and are not indexed. Replace the copy with counsel-approved text before publication.
+`/privacy` and `/terms` are publicly indexable. Review their content against the actual privacy and retention practices before enabling the inquiry form.
