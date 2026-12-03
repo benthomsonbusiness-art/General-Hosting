@@ -69,7 +69,6 @@ const organization = {
     addressRegion: "NJ",
     addressCountry: "US",
   },
-  founder: { "@type": "Person", name: "Ben Thomson", jobTitle: "Founder" },
   knowsAbout: [
     "Booking automation",
     "Gym and fitness studio scheduling",
