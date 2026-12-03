@@ -6,7 +6,7 @@ import { absolute } from "@/lib/seo";
 /** Date the page copy last changed. Update it when content files change. */
 const CONTENT_DATE = "2026-11-27";
 
-// /privacy, /terms and /search stay out: legal notices and search utility carry no landing content of their own.
+// The search utility stays out; public legal pages have their own canonical URLs.
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testimonials",
     "/about",
     "/contact",
+    "/privacy",
+    "/terms",
   ];
   return [
     ...paths.map((path) => ({ url: absolute(path), lastModified: CONTENT_DATE })),

@@ -7,7 +7,7 @@ const title = "Terms";
 const description =
   "Website terms of use for Temporant (temporant.com), covering site materials, booking audit inquiries, and third-party marks.";
 
-export const metadata = pageMetadata({ title, description, path: "/terms", noindex: true });
+export const metadata = pageMetadata({ title, description, path: "/terms" });
 
 export default function TermsPage() {
   const marks = trademarkLines(usedAppSlugs(WORKFLOWS));

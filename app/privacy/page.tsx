@@ -5,7 +5,7 @@ const title = "Privacy";
 const description =
   "Privacy notice for Temporant: what the booking audit form collects, how inquiries are delivered, and how to request deletion.";
 
-export const metadata = pageMetadata({ title, description, path: "/privacy", noindex: true });
+export const metadata = pageMetadata({ title, description, path: "/privacy" });
 
 export default function PrivacyPage() {
   return (
