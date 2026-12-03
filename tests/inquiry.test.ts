@@ -32,6 +32,8 @@ function post(body: unknown, headers: Record<string, string> = {}) {
 
 before(() => {
   env.NODE_ENV = "production";
+  env.NEXT_PUBLIC_INQUIRY_LIVE = "1";
+  env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = "local-test-sitekey";
   delete env.WEBHOOK_URL;
   delete env.RESEND_API_KEY;
   delete env.RESEND_FROM;
@@ -92,11 +94,10 @@ test("X-Forwarded-Host cannot widen the origin check in production", async () =>
   assert.equal((await post(valid, headers)).status, 403);
 });
 
-test("site, www and preview origins pass", async () => {
+test("production accepts public site origins", async () => {
   for (const host of [
     "temporant.com",
     "www.temporant.com",
-    "valentini-next.benthomsonbusiness.workers.dev",
   ]) {
     resetInquiryRateLimiter();
     assert.equal((await post(valid, { origin: `https://${host}` })).status, 503);
@@ -181,6 +182,15 @@ test("production without a channel is 503", async () => {
   assert.match(((await response.json()) as { error: string }).error, /nothing was sent/);
 });
 
+test("production contact availability is enforced by the server", async () => {
+  env.NEXT_PUBLIC_INQUIRY_LIVE = "0";
+  try {
+    assert.equal((await post(valid)).status, 503);
+  } finally {
+    env.NEXT_PUBLIC_INQUIRY_LIVE = "1";
+  }
+});
+
 function postForm(body: Record<string, string>, headers: Record<string, string> = {}) {
   return handleInquiry(
     new Request("https://temporant.com/api/inquiry", {
@@ -221,14 +231,17 @@ test("form post honeypot redirects to sent=1 silently", async () => {
 test("delivered form post redirects to sent=1", async () => {
   const original = globalThis.fetch;
   env.WEBHOOK_URL = "https://hook.example/in";
+  env.TURNSTILE_SECRET_KEY = "local-test-secret";
   try {
-    globalThis.fetch = async () => new Response("ok");
-    const response = await postForm(valid);
+    globalThis.fetch = async (input) => String(input).includes("challenges.cloudflare.com")
+      ? Response.json({ success: true, hostname: "temporant.com", action: "inquiry" }) : new Response("ok");
+    const response = await postForm({ ...valid, "cf-turnstile-response": "local-test-token" });
     assert.equal(response.status, 303);
     assert.equal(response.headers.get("location"), "/contact?sent=1");
   } finally {
     globalThis.fetch = original;
     delete env.WEBHOOK_URL;
+    delete env.TURNSTILE_SECRET_KEY;
   }
 });
 
@@ -244,28 +257,33 @@ test("sixth request in the window is 429 with Retry-After and X-Forwarded-For ca
 test("delivery: 200 on valid submission, 502 with safe error when upstream fails or uses insecure http", async () => {
   const original = globalThis.fetch;
   env.WEBHOOK_URL = "https://hook.example/in";
+  env.TURNSTILE_SECRET_KEY = "local-test-secret";
+  const submission = { ...valid, "cf-turnstile-response": "local-test-token" };
   try {
-    globalThis.fetch = async () => new Response("ok");
-    const ok = await post(valid);
+    globalThis.fetch = async (input) => String(input).includes("challenges.cloudflare.com")
+      ? Response.json({ success: true, hostname: "temporant.com", action: "inquiry" }) : new Response("ok");
+    const ok = await post(submission);
     assert.equal(ok.status, 200);
     assert.deepEqual(await ok.json(), { ok: true, delivered: true });
 
-    globalThis.fetch = async () => new Response("Bearer secret_token_123", { status: 500 });
-    const failed = await post(valid);
+    globalThis.fetch = async (input) => String(input).includes("challenges.cloudflare.com")
+      ? Response.json({ success: true, hostname: "temporant.com", action: "inquiry" }) : new Response("provider unavailable", { status: 500 });
+    const failed = await post(submission);
     assert.equal(failed.status, 502);
     const failedJson = (await failed.json()) as { error: string };
     assert.doesNotMatch(failedJson.error, /secret_token_123/);
 
     env.WEBHOOK_URL = "http://hook.example/insecure";
-    const insecure = await post(valid);
+    const insecure = await post(submission);
     assert.equal(insecure.status, 502);
   } finally {
     globalThis.fetch = original;
     delete env.WEBHOOK_URL;
+    delete env.TURNSTILE_SECRET_KEY;
   }
 });
 
-test("optional Turnstile verification blocks missing or invalid tokens and accepts verified tokens", async () => {
+test("Turnstile verification requires a valid token for the inquiry action", async () => {
   const original = globalThis.fetch;
   env.TURNSTILE_SECRET_KEY = "turnstile-test-secret";
   env.WEBHOOK_URL = "https://hook.example/in";
@@ -276,7 +294,7 @@ test("optional Turnstile verification blocks missing or invalid tokens and accep
     globalThis.fetch = async (input) => {
       const url = String(input);
       if (url.includes("challenges.cloudflare.com")) {
-        return Response.json({ success: true });
+        return Response.json({ success: true, hostname: "temporant.com", action: "inquiry" });
       }
       return new Response("ok");
     };

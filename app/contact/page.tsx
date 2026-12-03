@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: "/contact",
 });
 
-const INQUIRY_LIVE = process.env.NEXT_PUBLIC_INQUIRY_LIVE === "1";
+const INQUIRY_LIVE = process.env.NEXT_PUBLIC_INQUIRY_LIVE === "1" && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim());
 
 export default function ContactPage() {
   return (
