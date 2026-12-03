@@ -34,10 +34,10 @@ export default function ContactPage() {
           <div className="max-w-[40rem]">
             {INQUIRY_LIVE ? <InquiryForm /> : (
               <>
-                <h2 className="h2">Email Ben</h2>
+                <h2 className="h2">Contact our team</h2>
                 <p className="mt-4">Include your business name, the tools you use, and where you think bookings slip.</p>
                 <a href={"mailto:" + INQUIRY_EMAIL + "?subject=Free%20booking%20audit"} className="btn btn-primary mt-6">
-                  Email Ben about a free audit
+                  Email our team about a free audit
                 </a>
                 <p className="mt-4 break-all">{INQUIRY_EMAIL}</p>
               </>

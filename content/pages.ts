@@ -81,7 +81,7 @@ export const ABOUT = {
   metaDescription:
     "Temporant is based in Morristown, New Jersey and helps gyms, studios and service businesses book more clients with simple texts you approve first.",
   dek: "We help gyms, studios and service businesses book more of the people who reach out.",
-  founder:
+  approach:
     "Every missed call and new inquiry deserves a quick, real answer. We build workflows in n8n or Zapier that use your schedule to draft replies. Your team approves each text before it goes out.",
   where: "Based in Morristown, New Jersey. Working with gyms and service businesses in person and remotely.",
 };
@@ -91,7 +91,7 @@ export const CONTACT = {
     "Tell Temporant where bookings slip: missed calls during classes or jobs, slow replies to web leads or no-shows. Request a free booking audit.",
   dek: "Tell us what kind of business you run, what calendar or software you use, and where bookings slip.",
   next: [
-    "Ben will ask how you handle calls, new leads, and appointments today.",
+    "Our team will ask how you handle calls, new leads, and appointments today.",
     "You’ll get a recommendation on what to fix first and a setup quote if there’s a fit.",
     "The audit is free. You decide whether to go ahead with setup.",
   ],
