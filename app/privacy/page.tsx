@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const title = "Privacy";
 const description =
-  "Privacy notice for Temporant: what the booking audit form collects, how inquiries are delivered, and how to request deletion.";
+  "Privacy notice for Temporant: what the contact form collects, how inquiries are delivered, and how to request deletion.";
 
 export const metadata = pageMetadata({ title, description, path: "/privacy" });
 
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     >
       <LegalSection heading="Information this site collects">
         <p>
-          The booking audit form collects your name, work email, company and role, which workflow
+          The contact form collects your name, work email, company and role, which workflow
           you need, and your note about where bookings slip (including optional business type or
           weekly missed-lead estimates prefilled from the calculator). For spam and abuse protection,
           the form includes a hidden honeypot field, checks your network address in memory to enforce

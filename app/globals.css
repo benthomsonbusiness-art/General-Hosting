@@ -1,41 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  /* Ember (yellow to orange to red, from the waveform logo) on warm near-black. Token names are kept
-   * from the first palette so classes stay stable: "gold" is the red-orange approval accent (a person
-   * approves), "cyan" is the yellow AI / automation accent, "violet" is the orange brand accent. */
-  --obsidian: #140c08;
-  --well: #0c0705;
-  --forest: #21150f;
-  --ivory: #fbf6f1;
-  --ink: #140c08;
-  --slate: #5a4a3f;
-  --ivory-64: #b8a99d;
-  --line: rgb(251 246 241 / 0.11);
-  --line-strong: rgb(251 246 241 / 0.2);
-  --line-light: rgb(20 12 8 / 0.12);
-  --gold: #ff6b4a;
-  --gold-hi: #ffa58f;
-  --gold-ink: #c2410c;
-  --cyan: #fde047;
-  --cyan-ink: #a16207;
-  --card-top: #2c1c14;
-  --card-bottom: #160d09;
-  --card-hover: #362219;
-  --violet: #f97316;
-  --violet-hi: #fdba74;
-  --brand-gradient: linear-gradient(90deg, #fde047, #f97316, #ef4444);
-  --error-dark: #e8a090;
-  --error-light: #8a2e1b;
+  /* Big type: deep green and lime, with peach for the missed call. Token names are kept from the
+   * first palette so classes stay stable: "gold" is peach, "cyan" and "violet" are lime. */
+  --green: #0f3b2c;
+  --lime: #d3f36b;
+  --peach: #ffd0c4;
+  --mint: #e8efe9;
+  --obsidian: #0f3b2c;
+  --well: #0a2a1f;
+  --forest: #1a4d3b;
+  --ivory: #ffffff;
+  --ink: #0e2a20;
+  --slate: #3d574b;
+  --ivory-64: #c3d6cc;
+  --line: rgb(255 255 255 / 0.18);
+  --line-strong: rgb(255 255 255 / 0.32);
+  --line-light: rgb(14 42 32 / 0.2);
+  --gold: #ffb4a3;
+  --gold-hi: #ffd0c4;
+  --gold-ink: #a63a22;
+  --cyan: #d3f36b;
+  --cyan-ink: #0f3b2c;
+  --card-top: #1a4d3b;
+  --card-bottom: #0f3b2c;
+  --card-hover: #1f5a45;
+  --violet: #d3f36b;
+  --violet-hi: #e3fb94;
+  --brand-gradient: linear-gradient(90deg, #ffb4a3, #d3f36b);
+  --error-dark: #ffd0c4;
+  --error-light: #a02c16;
   --header-h: 4rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-console:
     0 32px 64px -24px rgb(0 0 0 / 0.82),
     0 12px 24px -12px rgb(0 0 0 / 0.65),
-    inset 0 1px 0 rgb(251 246 241 / 0.11);
+    inset 0 1px 0 rgb(255 255 255 / 0.11);
   --shadow-card:
     0 22px 44px -22px rgb(0 0 0 / 0.78),
-    inset 0 1px 0 rgb(251 246 241 / 0.09);
+    inset 0 1px 0 rgb(255 255 255 / 0.09);
 }
 
 @media (min-width: 64rem) {
@@ -63,8 +66,8 @@
   --color-muted: var(--muted);
   --color-heading: var(--heading);
   --color-rule: var(--rule);
-  --font-sans: var(--font-mona), "Mona Sans", system-ui, sans-serif;
-  --font-display: var(--font-mona), "Mona Sans", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Archivo", sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -83,9 +86,9 @@
   --rule: var(--line);
   --focus: var(--ivory);
   --error: var(--error-dark);
-  --btn-fill: var(--ivory);
-  --btn-text: var(--obsidian);
-  --btn-hover: var(--violet-hi);
+  --btn-fill: var(--lime);
+  --btn-text: var(--ink);
+  --btn-hover: #e3fb94;
   --btn-hover-text: var(--obsidian);
 }
 
@@ -96,9 +99,9 @@
   --rule: var(--line-light);
   --focus: var(--ink);
   --error: var(--error-light);
-  --btn-fill: var(--obsidian);
-  --btn-text: var(--ivory);
-  --btn-hover: #2a1b13;
+  --btn-fill: var(--green);
+  --btn-text: #ffffff;
+  --btn-hover: #1d4f3d;
   --btn-hover-text: var(--ivory);
 }
 
@@ -111,8 +114,6 @@
 
   body {
     background-color: var(--obsidian);
-    background-image: linear-gradient(rgb(20 12 8 / 0.88), rgb(20 12 8 / 0.92)), url("/images/sized/texture-console-480.webp");
-    background-size: auto, 480px;
     color: var(--ivory);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -167,16 +168,11 @@ html[data-modality="pointer"] :focus-visible {
 }
 
 ::selection {
-  background: rgb(253 224 71 / 0.32);
-  color: var(--ivory);
+  background: rgb(211 243 107 / 0.6);
+  color: var(--ink);
 }
 
 @layer components {
-  .bg-obsidian {
-    background-image: linear-gradient(rgb(20 12 8 / 0.88), rgb(20 12 8 / 0.92)), url("/images/sized/texture-console-480.webp");
-    background-size: auto, 480px;
-  }
-
   .wrap {
     width: 100%;
     max-width: 84rem;
@@ -307,14 +303,14 @@ html[data-modality="pointer"] :focus-visible {
 
   .btn-secondary {
     border-color: var(--line-strong);
-    background: rgb(251 246 241 / 0.03);
+    background: rgb(255 255 255 / 0.03);
     color: var(--heading);
-    box-shadow: inset 0 1px 0 rgb(251 246 241 / 0.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
 
   .btn-secondary:hover {
     border-color: var(--heading);
-    background: rgb(251 246 241 / 0.07);
+    background: rgb(255 255 255 / 0.07);
   }
 
   .btn-approve {
@@ -334,7 +330,7 @@ html[data-modality="pointer"] :focus-visible {
   [data-surface="light"] .btn-approve {
     background: var(--gold-ink);
     color: var(--ivory);
-    box-shadow: inset 0 1px 0 rgb(251 246 241 / 0.28);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
   }
 
   .btn[aria-disabled="true"] {
@@ -372,7 +368,7 @@ html[data-modality="pointer"] :focus-visible {
   .field {
     width: 100%;
     min-height: 2.75rem;
-    border: 1px solid rgb(20 12 8 / 0.4);
+    border: 1px solid rgb(14 42 32 / 0.5);
     border-radius: 6px;
     background: #ffffff;
     padding: 0.7rem 0.875rem;
@@ -408,8 +404,8 @@ html[data-modality="pointer"] :focus-visible {
     --tool-text-gap: 8px;
     --v-card: 48px;
     --v-tool: 32px;
-    --edge: rgb(251 246 241 / 0.48);
-    --ring: rgb(251 246 241 / 0.16);
+    --edge: rgb(255 255 255 / 0.48);
+    --ring: rgb(255 255 255 / 0.16);
     min-width: 0;
     margin: 0;
   }
@@ -442,11 +438,11 @@ html[data-modality="pointer"] :focus-visible {
     container: flow-canvas / inline-size;
     padding: var(--pad);
     border-radius: 12px;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     background-color: var(--well);
     background-image:
       radial-gradient(ellipse 68% 55% at 50% 0%, rgb(249 115 22 / 0.14), transparent 72%),
-      radial-gradient(circle at 1px 1px, rgb(251 246 241 / 0.065) 1px, transparent 0);
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.065) 1px, transparent 0);
     background-size:
       100% 100%,
       24px 24px;
@@ -536,12 +532,12 @@ html[data-modality="pointer"] :focus-visible {
     place-items: center;
     width: var(--v-card);
     height: var(--v-card);
-    border: 1px solid rgb(251 246 241 / 0.2);
+    border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 8px;
-    background: linear-gradient(180deg, #271912 0%, #140c08 100%);
+    background: linear-gradient(180deg, #271912 0%, #0f3b2c 100%);
     box-shadow:
       0 12px 24px -10px rgb(0 0 0 / 0.85),
-      inset 0 1px 0 rgb(251 246 241 / 0.12);
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
     color: var(--ivory);
     transition:
       border-color 180ms var(--ease),
@@ -630,12 +626,12 @@ html[data-modality="pointer"] :focus-visible {
       gap: 8px;
       width: 288px;
       padding: 14px 16px 12px;
-      border: 1px solid rgb(251 246 241 / 0.14);
+      border: 1px solid rgb(255 255 255 / 0.14);
       border-radius: 10px;
       background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
       box-shadow:
         0 24px 48px -16px rgb(0 0 0 / 0.75),
-        inset 0 1px 0 rgb(251 246 241 / 0.08);
+        inset 0 1px 0 rgb(255 255 255 / 0.08);
       color: var(--ivory-64);
       font-size: 13px;
       line-height: 1.45;
@@ -734,14 +730,14 @@ html[data-modality="pointer"] :focus-visible {
     }
 
     .flow-tip-body {
-      color: rgb(251 246 241 / 0.82);
+      color: rgb(255 255 255 / 0.82);
     }
 
     .flow-tip-row {
       display: grid;
       gap: 2px;
       padding-top: 8px;
-      border-top: 1px solid rgb(251 246 241 / 0.1);
+      border-top: 1px solid rgb(255 255 255 / 0.1);
     }
 
     .flow-tip-label {
@@ -759,7 +755,7 @@ html[data-modality="pointer"] :focus-visible {
 
     .flow-tip-chip {
       padding: 1px 8px;
-      border: 1px solid rgb(251 246 241 / 0.16);
+      border: 1px solid rgb(255 255 255 / 0.16);
       border-radius: 9999px;
       color: var(--ivory);
       font-size: 12px;
@@ -886,7 +882,7 @@ html[data-modality="pointer"] :focus-visible {
 
   [data-link]:is(:hover, :focus-visible) .flow-card:not(.flow-card-gold),
   [data-link]:is(:hover, :focus-visible) .flow-disc {
-    border-color: rgb(251 246 241 / 0.64);
+    border-color: rgb(255 255 255 / 0.64);
     background-color: var(--card-hover);
   }
 
@@ -1308,8 +1304,8 @@ input[type="range"]::-webkit-slider-runnable-track {
     90deg,
     #fde047 0%,
     var(--gold) var(--range-pct),
-    rgb(251 246 241 / 0.14) var(--range-pct),
-    rgb(251 246 241 / 0.14) 100%
+    rgb(255 255 255 / 0.14) var(--range-pct),
+    rgb(255 255 255 / 0.14) 100%
   );
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.65);
 }
@@ -1326,7 +1322,7 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 5px;
   box-shadow:
     0 4px 12px rgb(0 0 0 / 0.65),
-    0 0 0 1px rgb(251 246 241 / 0.25);
+    0 0 0 1px rgb(255 255 255 / 0.25);
   transition: transform 120ms var(--ease);
 }
 
@@ -1341,8 +1337,8 @@ input[type="range"]::-moz-range-track {
     90deg,
     #fde047 0%,
     var(--gold) var(--range-pct),
-    rgb(251 246 241 / 0.14) var(--range-pct),
-    rgb(251 246 241 / 0.14) 100%
+    rgb(255 255 255 / 0.14) var(--range-pct),
+    rgb(255 255 255 / 0.14) 100%
   );
   border: 0;
 }
@@ -1417,7 +1413,7 @@ input[type="range"]::-moz-range-thumb {
     position: relative;
     margin: 0;
     overflow: hidden;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 12px;
     background:
       radial-gradient(ellipse 80% 55% at 50% 0%, rgb(249 115 22 / 0.11), transparent 70%),
@@ -1430,8 +1426,8 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 12px;
     padding: 14px 20px;
-    border-bottom: 1px solid rgb(251 246 241 / 0.11);
-    background: linear-gradient(180deg, rgb(251 246 241 / 0.05), rgb(251 246 241 / 0.015));
+    border-bottom: 1px solid rgb(255 255 255 / 0.11);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
   }
 
   .repo-dots {
@@ -1443,7 +1439,7 @@ input[type="range"]::-moz-range-thumb {
     width: 10px;
     height: 10px;
     border-radius: 9999px;
-    background: rgb(251 246 241 / 0.18);
+    background: rgb(255 255 255 / 0.18);
   }
 
   .repo-path {
@@ -1461,7 +1457,7 @@ input[type="range"]::-moz-range-thumb {
     gap: 6px;
     margin-left: auto;
     padding: 2px 10px;
-    border: 1px solid rgb(251 246 241 / 0.22);
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 9999px;
     color: var(--ivory-64);
     font-size: 12px;
@@ -1473,7 +1469,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 8px;
     padding: 10px 16px;
-    border-bottom: 1px solid rgb(251 246 241 / 0.08);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
     color: var(--ivory);
     font-family: var(--font-mono);
     font-size: 12px;
@@ -1501,7 +1497,7 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .repo-row:hover {
-    background: rgb(251 246 241 / 0.04);
+    background: rgb(255 255 255 / 0.04);
   }
 
   .repo-name {
@@ -1521,7 +1517,7 @@ input[type="range"]::-moz-range-thumb {
 
   .repo-foot {
     padding: 12px 16px;
-    border-top: 1px solid rgb(251 246 241 / 0.08);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
     color: var(--ivory-64);
     font-size: 13px;
   }
@@ -1548,7 +1544,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 14px;
     padding: 16px 20px;
-    border-bottom: 1px solid rgb(251 246 241 / 0.08);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
     transition: background-color 160ms var(--ease);
   }
 
@@ -1562,11 +1558,11 @@ input[type="range"]::-moz-range-thumb {
     width: 40px;
     height: 40px;
     place-items: center;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 8px;
     background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
     box-shadow:
-      inset 0 1px 0 rgb(251 246 241 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
       0 8px 16px -10px rgb(0 0 0 / 0.8);
     color: var(--ivory);
   }
@@ -1615,9 +1611,9 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 9999px;
-    background: rgb(251 246 241 / 0.04);
+    background: rgb(255 255 255 / 0.04);
     color: var(--ivory);
     font-size: 12px;
     white-space: nowrap;
@@ -1650,10 +1646,10 @@ input[type="range"]::-moz-range-thumb {
     border-radius: 8px;
     background: repeating-linear-gradient(
       180deg,
-      rgb(251 246 241 / 0.04) 0 1px,
+      rgb(255 255 255 / 0.04) 0 1px,
       transparent 1px calc(100% / 7)
     );
-    box-shadow: inset 0 0 0 1px rgb(251 246 241 / 0.06);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
   }
 
   .cal-event {
@@ -1716,11 +1712,11 @@ input[type="range"]::-moz-range-thumb {
     width: 44px;
     height: 44px;
     place-items: center;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     border-radius: 9px;
     background: linear-gradient(180deg, var(--card-hover), var(--card-bottom));
     box-shadow:
-      inset 0 1px 0 rgb(251 246 241 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
       0 10px 20px -12px rgb(0 0 0 / 0.8);
     color: var(--ivory);
   }
@@ -1758,7 +1754,7 @@ input[type="range"]::-moz-range-thumb {
     flex-direction: column;
     gap: 12px;
     padding: 22px 24px;
-    border: 1px solid rgb(251 246 241 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: 12px;
     background:
       radial-gradient(ellipse 90% 60% at 50% 0%, rgb(249 115 22 / 0.08), transparent 70%),
@@ -1814,7 +1810,7 @@ input[type="range"]::-moz-range-thumb {
     flex-direction: column;
     gap: 8px;
     padding: 20px 22px;
-    border: 1px solid rgb(251 246 241 / 0.13);
+    border: 1px solid rgb(255 255 255 / 0.13);
     border-radius: 10px;
     background: linear-gradient(180deg, rgb(34 21 15 / 0.72), rgb(12 7 5 / 0.92));
     box-shadow: var(--shadow-card);
@@ -1901,7 +1897,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 12px;
     padding: 12px 18px 12px 12px;
-    border: 1px solid rgb(251 246 241 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: 10px;
     background: linear-gradient(180deg, #1b110c, var(--well));
     box-shadow: var(--shadow-card);
@@ -1940,7 +1936,7 @@ input[type="range"]::-moz-range-thumb {
     flex: 1;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgb(251 246 241 / 0.15);
+    border: 1px solid rgb(255 255 255 / 0.15);
     border-radius: 12px;
     background: linear-gradient(180deg, #1a100b 0%, var(--well) 100%);
     box-shadow: var(--shadow-console);
@@ -1962,7 +1958,7 @@ input[type="range"]::-moz-range-thumb {
     display: block;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-bottom: 1px solid rgb(251 246 241 / 0.12);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
   }
 
   .photo-card-body {
@@ -1990,7 +1986,7 @@ input[type="range"]::-moz-range-thumb {
     justify-content: space-between;
     gap: 8px;
     padding: 18px 20px;
-    border: 1px solid rgb(251 246 241 / 0.13);
+    border: 1px solid rgb(255 255 255 / 0.13);
     border-radius: 10px;
     background:
       radial-gradient(ellipse 90% 70% at 100% 0%, rgb(249 115 22 / 0.1), transparent 68%),
@@ -2044,7 +2040,7 @@ input[type="range"]::-moz-range-thumb {
     background-color: #140b07;
     background-image:
       radial-gradient(ellipse 80% 65% at 50% 0%, rgb(249 115 22 / 0.24), transparent 72%),
-      radial-gradient(circle at 1px 1px, rgb(251 246 241 / 0.06) 1px, transparent 0);
+      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 0);
     background-size:
       100% 100%,
       20px 20px;
@@ -2056,12 +2052,12 @@ input[type="range"]::-moz-range-thumb {
     width: 42px;
     height: 42px;
     place-items: center;
-    border: 1px solid rgb(251 246 241 / 0.22);
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 8px;
-    background: linear-gradient(180deg, #271912 0%, #140c08 100%);
+    background: linear-gradient(180deg, #271912 0%, #0f3b2c 100%);
     box-shadow:
       0 10px 20px -10px rgb(0 0 0 / 0.85),
-      inset 0 1px 0 rgb(251 246 241 / 0.12);
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
     color: var(--ivory);
   }
 
@@ -2138,7 +2134,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: flex-end;
     gap: 8px;
     padding-bottom: 4px;
-    border-bottom: 1px solid rgb(251 246 241 / 0.2);
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
   }
 
   .art-bar {
@@ -2188,9 +2184,9 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .art-quad {
-    border: 1px solid rgb(251 246 241 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: 6px;
-    background: rgb(251 246 241 / 0.02);
+    background: rgb(255 255 255 / 0.02);
   }
 
   .art-quad[data-gold] {
@@ -2204,7 +2200,7 @@ input[type="range"]::-moz-range-thumb {
     height: 10px;
     transform: translate(-50%, -50%);
     border-radius: 9999px;
-    background: rgb(251 246 241 / 0.55);
+    background: rgb(255 255 255 / 0.55);
   }
 
   .art-pick {
@@ -2239,7 +2235,7 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
     gap: 8px;
     padding: 6px 10px;
-    border: 1px solid rgb(251 246 241 / 0.13);
+    border: 1px solid rgb(255 255 255 / 0.13);
     border-radius: 7px;
     background: rgb(14 8 5 / 0.72);
     font-size: 12px;
@@ -2285,9 +2281,9 @@ input[type="range"]::-moz-range-thumb {
     display: grid;
     gap: 6px;
     padding: 12px;
-    border: 1px solid rgb(251 246 241 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 8px;
-    background: rgb(251 246 241 / 0.03);
+    background: rgb(255 255 255 / 0.03);
   }
 
   .art-estimate-title {
@@ -2334,9 +2330,9 @@ input[type="range"]::-moz-range-thumb {
   .art-bubble {
     max-width: 85%;
     padding: 8px 12px;
-    border: 1px solid rgb(251 246 241 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.1);
     border-radius: 12px 12px 12px 3px;
-    background: rgb(251 246 241 / 0.07);
+    background: rgb(255 255 255 / 0.07);
     color: var(--ivory);
     font-size: 12px;
     line-height: 1.35;
@@ -2401,7 +2397,7 @@ input[type="search"]::-webkit-search-cancel-button {
 
 @layer components {
   [data-surface="light"] .btn-secondary {
-    border-color: rgb(20 12 8 / 0.24);
+    border-color: rgb(20 32 43 / 0.24);
   }
 
   [data-surface="light"] .btn-secondary:hover {
@@ -2416,7 +2412,7 @@ input[type="search"]::-webkit-search-cancel-button {
     background-image:
       radial-gradient(ellipse 58% 62% at 76% 26%, rgb(249 115 22 / 0.16), transparent 68%),
       radial-gradient(ellipse 46% 45% at 18% 8%, rgb(253 224 71 / 0.06), transparent 64%),
-      linear-gradient(rgb(20 12 8 / 0.86), rgb(20 12 8 / 0.94)),
+      linear-gradient(rgb(20 32 43 / 0.86), rgb(20 32 43 / 0.94)),
       url("/images/sized/texture-console-480.webp");
     background-size:
       100% 100%,
@@ -2430,8 +2426,8 @@ input[type="search"]::-webkit-search-cancel-button {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgb(251 246 241 / 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(251 246 241 / 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 75% 70% at 68% 36%, #000 18%, transparent 74%);
   }
@@ -2479,9 +2475,9 @@ input[type="search"]::-webkit-search-cancel-button {
     justify-content: center;
     gap: 0.5rem;
     border-radius: 7px;
-    border: 1px solid rgb(251 246 241 / 0.14);
-    background: rgb(251 246 241 / 0.03);
-    box-shadow: inset 0 1px 0 rgb(251 246 241 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(255 255 255 / 0.03);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
     color: var(--ivory);
     transition:
       border-color 150ms var(--ease),
@@ -2490,8 +2486,8 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 
   .tab-chip:hover {
-    border-color: rgb(251 246 241 / 0.36);
-    background: rgb(251 246 241 / 0.07);
+    border-color: rgb(255 255 255 / 0.36);
+    background: rgb(255 255 255 / 0.07);
   }
 
   .tab-chip[aria-selected="true"],
@@ -2513,14 +2509,14 @@ input[type="search"]::-webkit-search-cancel-button {
     flex-direction: column;
     padding: 22px 24px;
     border-radius: 14px;
-    border: 1px solid rgb(251 246 241 / 0.18);
+    border: 1px solid rgb(255 255 255 / 0.18);
     background:
       radial-gradient(ellipse 85% 55% at 50% 0%, rgb(249 115 22 / 0.16), transparent 68%),
       linear-gradient(180deg, #1e130d 0%, #0d0705 100%);
     box-shadow:
       0 36px 72px -24px rgb(0 0 0 / 0.88),
       0 0 0 1px rgb(255 107 74 / 0.08),
-      inset 0 1px 0 rgb(251 246 241 / 0.14);
+      inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
   /* Guided 4-beat story walkthrough console above FlowDiagram */
@@ -2529,7 +2525,7 @@ input[type="search"]::-webkit-search-cancel-button {
     overflow: hidden;
     padding: 22px 24px;
     border-radius: 12px;
-    border: 1px solid rgb(251 246 241 / 0.16);
+    border: 1px solid rgb(255 255 255 / 0.16);
     background:
       radial-gradient(ellipse 70% 55% at 80% 0%, rgb(249 115 22 / 0.12), transparent 70%),
       linear-gradient(180deg, #1b110c 0%, var(--well) 100%);
@@ -2542,7 +2538,7 @@ input[type="search"]::-webkit-search-cancel-button {
     overflow: hidden;
     padding: 24px;
     border-radius: 12px;
-    border: 1px solid rgb(251 246 241 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.12);
     background: linear-gradient(180deg, rgb(26 16 11 / 0.65) 0%, rgb(12 7 5 / 0.9) 100%);
     box-shadow: var(--shadow-card);
   }
@@ -2589,6 +2585,6 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 
   .flow-item[data-run-state="complete"] .flow-card:not(.flow-card-gold) {
-    border-color: rgb(251 246 241 / 0.48);
+    border-color: rgb(255 255 255 / 0.48);
   }
 }

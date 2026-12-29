@@ -17,8 +17,8 @@ export default function NotFound() {
             </Link>
           </li>
           <li>
-            <Link href="/workflows" className="text-link inline-flex min-h-11 items-center">
-              Workflows
+            <Link href="/pricing" className="text-link inline-flex min-h-11 items-center">
+              Price
             </Link>
           </li>
           <li>

@@ -9,6 +9,7 @@ import * as approach from "../content/approach.ts";
 import * as engagements from "../content/engagements.ts";
 import { INDUSTRIES } from "../content/industries.ts";
 import * as scenarios from "../content/scenarios.ts";
+import * as offer from "../content/offer.ts";
 import * as pages from "../content/pages.ts";
 import { SERVICES } from "../content/services.ts";
 import * as nav from "../content/site-nav.ts";
@@ -70,6 +71,9 @@ function checkCopy(text: string, where: string) {
   if (/^engagements\.stages\[\d+\]\.pricing$|^approach\.APPROACH_FAQ\[\d+\]\.a$/.test(where)) {
     clean = clean.replaceAll(engagements.WORKFLOW_START_PRICE, "").replaceAll(engagements.MONTHLY_MAINTENANCE_PRICE, "");
   }
+  if (where.startsWith("offer.")) {
+    for (const price of offer.PRICES) clean = clean.replaceAll(price, "");
+  }
   for (const [pattern, label] of BANNED) {
     const match = clean.match(pattern);
     if (match) fail(`${where}: banned copy (${label}): "${match[0]}" in "${clean.trim().slice(0, 90)}"`);
@@ -92,6 +96,7 @@ function walk(value: unknown, where: string) {
 walk(approach, "approach");
 walk(engagements.ENGAGEMENTS, "engagements");
 walk(INDUSTRIES, "industries");
+walk(offer, "offer");
 walk(pages, "pages");
 walk(SERVICES, "services");
 walk(nav, "nav");
