@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { InputModality } from "@/components/util/InputModality";
@@ -9,19 +9,21 @@ import { HOME } from "@/content/pages";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
-import "./hot-cold.css";
+import "./big-type.css";
 
-const barlow = Barlow({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-barlow",
+  weight: "variable",
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
+// Headlines use the wide cut, so the width axis has to ship with the font.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: "700",
-  variable: "--font-barlow-condensed",
+  weight: "variable",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#C8202B",
+  themeColor: "#0F3B2C",
 };
 
 const organization = {
@@ -92,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       data-motion="on"
       data-scroll-behavior="smooth"
-      className={`${barlow.variable} ${barlowCondensed.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${instrument.variable} ${archivo.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <InputModality />

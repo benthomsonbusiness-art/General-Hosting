@@ -6,10 +6,10 @@ import { CTA_HREF, CTA_LABEL } from "@/lib/site";
 /** Three links and one button, so phones get the same bar without a menu to open. */
 export function SiteHeader() {
   return (
-    <header data-surface="dark" className="hc-header">
+    <header data-surface="dark" className="big-header">
       <div className="wrap">
-        <Link href="/" className="hc-brand" aria-label="Temporant home">
-          <BrandMark tone="light" className="hc-mark" />
+        <Link href="/" className="big-brand" aria-label="Temporant home">
+          <BrandMark className="big-mark" />
           <BrandWordmark />
         </Link>
         <nav aria-label="Primary">
@@ -19,8 +19,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link href={CTA_HREF} className="hc-header-cta">
-          {CTA_LABEL}
+        <Link href={CTA_HREF} className="big-header-cta" aria-label={CTA_LABEL}>
+          <span className="big-wide">{CTA_LABEL}</span>
+          <span className="big-narrow">Free call check</span>
         </Link>
       </div>
     </header>

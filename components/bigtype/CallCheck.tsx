@@ -12,30 +12,30 @@ const MAILTO = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent("Free call 
 /** The one way to get in touch: the form when it is switched on, email until then. */
 export function CallCheck({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
   return (
-    <section id="call-check" className="hc-band hc-check" data-surface="dark" aria-labelledby="call-check-title">
-      <div className="wrap hc-check-grid">
+    <section id="call-check" className="big-band big-check" data-surface="dark" aria-labelledby="call-check-title">
+      <div className="wrap big-check-grid">
         <div>
-          <Heading id="call-check-title" className="hc-h2">
-            Let&apos;s count last week&apos;s missed calls
+          <Heading id="call-check-title" className="big-h2">
+            Bring last week&apos;s calls.
           </Heading>
-          <p className="hc-lead">{CONTACT.dek}</p>
-          <ul className="hc-expect">
+          <p className="big-lead">{CONTACT.dek}</p>
+          <ul className="big-expect">
             {CONTACT.next.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ul>
         </div>
-        <div className="hc-check-panel" data-surface="light">
+        <div className="big-check-panel" data-surface="light">
           {INQUIRY_LIVE ? (
             <InquiryForm />
           ) : (
             <>
-              <h3 className="hc-h3">Send us a note</h3>
+              <h3 className="big-h3">Send us a note</h3>
               <p>The email opens with four short questions already in it. Fill them in and send.</p>
               <a href={MAILTO} className="btn btn-primary">
                 {CTA_LABEL}
               </a>
-              <p className="hc-note">{INQUIRY_EMAIL}</p>
+              <p className="big-note">{INQUIRY_EMAIL}</p>
             </>
           )}
         </div>

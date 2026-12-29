@@ -4,11 +4,11 @@ import { faqJsonLd } from "@/lib/seo";
 
 export function Questions() {
   return (
-    <section id="questions" className="hc-band" data-surface="light" aria-labelledby="questions-title">
+    <section id="questions" className="big-band" data-surface="light" aria-labelledby="questions-title">
       <JsonLd data={faqJsonLd(FAQ)} />
-      <div className="wrap hc-questions">
-        <h2 id="questions-title" className="hc-h2">
-          Fair questions
+      <div className="wrap big-faq">
+        <h2 id="questions-title" className="big-h2">
+          Straight answers.
         </h2>
         <div>
           {FAQ.map((item, index) => (

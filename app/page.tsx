@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Bill } from "@/components/hotcold/Bill";
-import { CallCheck } from "@/components/hotcold/CallCheck";
-import { PhoneDemo } from "@/components/hotcold/PhoneDemo";
-import { Questions } from "@/components/hotcold/Questions";
-import { SETUP_PRICE, TIMELINE } from "@/content/offer";
+import { BookedIcon, MissedIcon } from "@/components/bigtype/CallIcons";
+import { CallCheck } from "@/components/bigtype/CallCheck";
+import { MissedCallMath } from "@/components/bigtype/MissedCallMath";
+import { OtherPrices, Price } from "@/components/bigtype/Price";
+import { Questions } from "@/components/bigtype/Questions";
+import { Steps } from "@/components/bigtype/Steps";
 import { HOME } from "@/content/pages";
 import { TESTIMONIALS } from "@/content/testimonials";
 import { pageMetadata } from "@/lib/seo";
@@ -21,96 +22,53 @@ const QUOTE = TESTIMONIALS[0];
 export default function HomePage() {
   return (
     <>
-      <section data-surface="dark" className="hc-hero" aria-labelledby="home-title">
-        <div className="wrap hc-hero-grid">
-          <div className="hc-hero-copy">
-            <h1 id="home-title" className="hc-h1">
-              Miss a call on a job? We text them back.
-            </h1>
-            <p className="hc-lead">
-              Your customer gets a text while you still have a wrench in your hand. They pick a time. You see it when
-              you come up for air.
-            </p>
-            <div className="hc-actions">
-              <Link href={CTA_HREF} className="btn btn-primary">
-                {CTA_LABEL}
-              </Link>
-              <Link href="/pricing" className="btn btn-secondary">
-                {SETUP_PRICE} to set up
-              </Link>
-            </div>
-          </div>
-          <p className="hc-key">
-            <strong>Red</strong> <span>is the call you missed.</span>
-            <strong>Blue</strong> <span>is the job you kept.</span>
-          </p>
-          <PhoneDemo />
-        </div>
-      </section>
-
-      <section id="how" data-surface="light" className="hc-band hc-run" aria-labelledby="how-title">
+      <section data-surface="dark" className="big-hero" aria-labelledby="home-title">
         <div className="wrap">
-          <h2 id="how-title" className="hc-h2">
-            One missed call, five minutes, one booked job
-          </h2>
-          <ol className="hc-pipe">
-            {TIMELINE.map((step) => (
-              <li key={step.title} data-cold={step.cold || undefined}>
-                <time>{step.time}</time>
-                <span className="hc-pipe-run" aria-hidden />
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="hc-note">Example timeline. Real replies depend on the customer.</p>
+          <h1 id="home-title">
+            Miss the call.{" "}
+            <span className="big-chip" aria-hidden>
+              <i>
+                <MissedIcon />
+              </i>
+              Missed, 2:14
+            </span>{" "}
+            Keep{" "}
+            <span className="big-chip big-chip-booked" aria-hidden>
+              <i>
+                <BookedIcon />
+              </i>
+              Booked, 2:19
+            </span>{" "}
+            the job.
+          </h1>
+          <div className="big-hero-foot">
+            <p>
+              When you can&apos;t pick up, your caller gets a text from your business and picks a time you left open.
+              You finish what you&apos;re doing.
+            </p>
+            <Link href={CTA_HREF} className="btn btn-primary">
+              {CTA_LABEL}
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section id="price" data-surface="light" className="hc-band" aria-labelledby="price-title">
-        <div className="wrap hc-price-grid">
-          <div>
-            <h2 id="price-title" className="hc-h2">
-              The whole bill, before we start
-            </h2>
-            <p>
-              Pay half to begin. Pay the other half after you&apos;ve watched ten test calls work. If it isn&apos;t
-              working within 30 days of the phone companies approving your texts, you get your money back.
-            </p>
-            <p>
-              <Link href="/pricing" className="hc-link">
-                Other prices and what isn&apos;t included
-              </Link>
-            </p>
-          </div>
-          <Bill />
-        </div>
-      </section>
+      <Steps />
+      <MissedCallMath />
+      <Price />
+      <OtherPrices />
 
-      <section data-surface="dark" className="hc-band hc-who" aria-labelledby="who-title">
-        <div className="wrap hc-who-grid">
-          <div>
-            <h2 id="who-title" className="hc-h2">
-              Whoever sets it up is who you deal with
-            </h2>
-            <p className="hc-lead">
-              No call center and no ticket queue. We reply the next business day, not at midnight, and we&apos;d rather
-              tell you that now.
-            </p>
-          </div>
-          {QUOTE ? (
-            <figure>
-              <blockquote>“{QUOTE.quote}”</blockquote>
-              <figcaption>
-                {QUOTE.role}, {QUOTE.company}
-                {QUOTE.location ? ", " + QUOTE.location : ""}. An events booking project, not a plumbing one.
-              </figcaption>
-            </figure>
-          ) : null}
-        </div>
-      </section>
+      {QUOTE ? (
+        <section data-surface="dark" className="big-quote" aria-label="What a client says">
+          <figure className="wrap">
+            <blockquote>“{QUOTE.quote}”</blockquote>
+            <figcaption>
+              {QUOTE.role}, {QUOTE.company}
+              {QUOTE.location ? ", " + QUOTE.location : ""}. An events booking project, not a plumbing one.
+            </figcaption>
+          </figure>
+        </section>
+      ) : null}
 
       <Questions />
       <CallCheck />

@@ -10,40 +10,11 @@ export const TOOL_COSTS = "$20 to $55";
 
 export const PRICES = [CUSTOM_FROM_PRICE, SETUP_PRICE, SETUP_HALF, CARE_PRICE, SWITCH_ON_PRICE, TOOL_COSTS];
 
-export type TimelineStep = { time: string; title: string; body: string; cold: boolean };
-
-/** Red steps are the missed call. Blue steps are the job that comes back. */
-export const TIMELINE: TimelineStep[] = [
-  {
-    time: "2:14",
-    title: "The phone rings. You're under a sink.",
-    body: "It rings the way it always has. If you pick up, nothing else happens.",
-    cold: false,
-  },
-  {
-    time: "2:14",
-    title: "A text goes out in your name.",
-    body: "You approve the wording once, before we switch it on. It never makes up a price or a time.",
-    cold: false,
-  },
-  {
-    time: "2:16",
-    title: "They tell you what's wrong.",
-    body: "Their reply lands on your phone, next to their number.",
-    cold: true,
-  },
-  {
-    time: "2:18",
-    title: "They pick a time from your booking link.",
-    body: "The link only offers times you left open on your calendar.",
-    cold: true,
-  },
-  {
-    time: "2:19",
-    title: "It's on your calendar.",
-    body: "Call them back if you want to. You don't have to.",
-    cold: true,
-  },
+/** The three steps on the homepage, in order: the missed call, the text, the booking. */
+export const STEPS = [
+  { title: "It rings.", body: "Same number, same phone. If you pick up, nothing else happens." },
+  { title: "It texts.", body: "Your caller gets a text within a minute, in words you approved once." },
+  { title: "It books.", body: "They choose from the hours you left open, and it's on your calendar." },
 ];
 
 export const SETUP_ITEMS = [

@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Hot and cold: red for the missed call, blue for the booked job, on white and steel grey. Token
-   * names are kept from the first palette so classes stay stable: "gold" is the red accent,
-   * "cyan" and "violet" are blue. */
-  --obsidian: #14202b;
-  --well: #0e1820;
-  --forest: #1c2b38;
+  /* Big type: deep green and lime, with peach for the missed call. Token names are kept from the
+   * first palette so classes stay stable: "gold" is peach, "cyan" and "violet" are lime. */
+  --green: #0f3b2c;
+  --lime: #d3f36b;
+  --peach: #ffd0c4;
+  --mint: #e8efe9;
+  --obsidian: #0f3b2c;
+  --well: #0a2a1f;
+  --forest: #1a4d3b;
   --ivory: #ffffff;
-  --ink: #14202b;
-  --slate: #475661;
-  --ivory-64: #b8c4cd;
-  --line: rgb(255 255 255 / 0.16);
-  --line-strong: rgb(255 255 255 / 0.3);
-  --line-light: rgb(20 32 43 / 0.18);
-  --gold: #e5404a;
-  --gold-hi: #f5a3a8;
-  --gold-ink: #c8202b;
-  --cyan: #8fc0f5;
-  --cyan-ink: #0b57b7;
-  --card-top: #22323f;
-  --card-bottom: #14202b;
-  --card-hover: #2a3c4b;
-  --violet: #4c97ea;
-  --violet-hi: #8fc0f5;
-  --brand-gradient: linear-gradient(90deg, #e5404a, #4c97ea);
-  --error-dark: #ffc2c5;
-  --error-light: #a81722;
+  --ink: #0e2a20;
+  --slate: #3d574b;
+  --ivory-64: #c3d6cc;
+  --line: rgb(255 255 255 / 0.18);
+  --line-strong: rgb(255 255 255 / 0.32);
+  --line-light: rgb(14 42 32 / 0.2);
+  --gold: #ffb4a3;
+  --gold-hi: #ffd0c4;
+  --gold-ink: #a63a22;
+  --cyan: #d3f36b;
+  --cyan-ink: #0f3b2c;
+  --card-top: #1a4d3b;
+  --card-bottom: #0f3b2c;
+  --card-hover: #1f5a45;
+  --violet: #d3f36b;
+  --violet-hi: #e3fb94;
+  --brand-gradient: linear-gradient(90deg, #ffb4a3, #d3f36b);
+  --error-dark: #ffd0c4;
+  --error-light: #a02c16;
   --header-h: 4rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-console:
@@ -63,8 +66,8 @@
   --color-muted: var(--muted);
   --color-heading: var(--heading);
   --color-rule: var(--rule);
-  --font-sans: var(--font-barlow), "Barlow", system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Archivo", sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -83,9 +86,9 @@
   --rule: var(--line);
   --focus: var(--ivory);
   --error: var(--error-dark);
-  --btn-fill: #ffffff;
+  --btn-fill: var(--lime);
   --btn-text: var(--ink);
-  --btn-hover: var(--steel);
+  --btn-hover: #e3fb94;
   --btn-hover-text: var(--obsidian);
 }
 
@@ -96,9 +99,9 @@
   --rule: var(--line-light);
   --focus: var(--ink);
   --error: var(--error-light);
-  --btn-fill: var(--cold);
+  --btn-fill: var(--green);
   --btn-text: #ffffff;
-  --btn-hover: #0a4a9c;
+  --btn-hover: #1d4f3d;
   --btn-hover-text: var(--ivory);
 }
 
@@ -165,8 +168,8 @@ html[data-modality="pointer"] :focus-visible {
 }
 
 ::selection {
-  background: rgb(76 151 234 / 0.45);
-  color: var(--ivory);
+  background: rgb(211 243 107 / 0.6);
+  color: var(--ink);
 }
 
 @layer components {
@@ -365,7 +368,7 @@ html[data-modality="pointer"] :focus-visible {
   .field {
     width: 100%;
     min-height: 2.75rem;
-    border: 1px solid rgb(20 32 43 / 0.4);
+    border: 1px solid rgb(14 42 32 / 0.5);
     border-radius: 6px;
     background: #ffffff;
     padding: 0.7rem 0.875rem;
@@ -531,7 +534,7 @@ html[data-modality="pointer"] :focus-visible {
     height: var(--v-card);
     border: 1px solid rgb(255 255 255 / 0.2);
     border-radius: 8px;
-    background: linear-gradient(180deg, #271912 0%, #14202b 100%);
+    background: linear-gradient(180deg, #271912 0%, #0f3b2c 100%);
     box-shadow:
       0 12px 24px -10px rgb(0 0 0 / 0.85),
       inset 0 1px 0 rgb(255 255 255 / 0.12);
@@ -2051,7 +2054,7 @@ input[type="range"]::-moz-range-thumb {
     place-items: center;
     border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 8px;
-    background: linear-gradient(180deg, #271912 0%, #14202b 100%);
+    background: linear-gradient(180deg, #271912 0%, #0f3b2c 100%);
     box-shadow:
       0 10px 20px -10px rgb(0 0 0 / 0.85),
       inset 0 1px 0 rgb(255 255 255 / 0.12);

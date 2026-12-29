@@ -1,4 +1,4 @@
-import { CallCheck } from "@/components/hotcold/CallCheck";
+import { CallCheck } from "@/components/bigtype/CallCheck";
 import { CONTACT } from "@/content/pages";
 import { pageMetadata } from "@/lib/seo";
 

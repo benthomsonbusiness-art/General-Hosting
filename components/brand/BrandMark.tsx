@@ -1,12 +1,11 @@
-const RED = "#E5404A";
-const BLUE = "#4C97EA";
+const PEACH = "#FFB4A3";
+const LIME = "#D3F36B";
 
 /* Temporant mark on a 200 grid: a seven-bar voice waveform (a phone call becoming a
-   booking). It starts red, the missed call, and ends blue, the booked job. */
+   booking). It starts peach, the missed call, and ends lime, the booked job. */
 const BARS = [40, 70, 110, 150, 110, 70, 40];
 
-/** "light" draws every bar white, for the red header. */
-export function BrandMark({ className, tone = "color" }: { className?: string; tone?: "color" | "light" }) {
+export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden>
       {BARS.map((h, i) => (
@@ -17,7 +16,7 @@ export function BrandMark({ className, tone = "color" }: { className?: string; t
           width="16"
           height={h}
           rx="8"
-          fill={tone === "light" ? "#fff" : i < 4 ? RED : BLUE}
+          fill={i < 4 ? PEACH : LIME}
         />
       ))}
     </svg>
@@ -25,5 +24,5 @@ export function BrandMark({ className, tone = "color" }: { className?: string; t
 }
 
 export function BrandWordmark({ className = "" }: { className?: string }) {
-  return <span className={`hc-wordmark ${className}`}>temporant</span>;
+  return <span className={`big-wordmark ${className}`}>temporant</span>;
 }

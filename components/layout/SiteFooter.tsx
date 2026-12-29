@@ -5,11 +5,11 @@ import { SITE_LOCALITY } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer id="site-footer" tabIndex={-1} data-surface="dark" className="hc-footer">
+    <footer id="site-footer" tabIndex={-1} data-surface="dark" className="big-footer">
       <div className="wrap">
-        <div className="hc-footer-top">
-          <Link href="/" className="hc-brand" aria-label="Temporant home">
-            <BrandMark className="hc-mark" />
+        <div className="big-footer-top">
+          <Link href="/" className="big-brand" aria-label="Temporant home">
+            <BrandMark className="big-mark" />
             <BrandWordmark />
           </Link>
           <nav aria-label="Footer">
