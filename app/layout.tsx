@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, Mona_Sans } from "next/font/google";
+import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { InputModality } from "@/components/util/InputModality";
 import { JsonLd } from "@/components/util/JsonLd";
 import { HOME } from "@/content/pages";
-import { NAV } from "@/content/site-nav";
 import { DEFAULT_SHARE_IMAGE } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./hot-cold.css";
 
-const mona = Mona_Sans({
+const barlow = Barlow({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-mona",
+  weight: ["400", "500", "600"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
@@ -27,7 +34,7 @@ const plexMono = IBM_Plex_Mono({
   preload: false,
 });
 
-const title = `${SITE_NAME} | More Bookings for Gyms & Service Businesses`;
+const title = `${SITE_NAME} | Missed-Call Text-Back for Plumbing & Heating Shops`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#140C08",
+  themeColor: "#C8202B",
 };
 
 const organization = {
@@ -70,10 +77,9 @@ const organization = {
     addressCountry: "US",
   },
   knowsAbout: [
-    "Booking automation",
-    "Gym and fitness studio scheduling",
-    "Missed call text-back",
-    "Class and appointment reminders",
+    "Missed-call text-back",
+    "Booking links and calendars",
+    "Business texting registration",
   ],
 };
 
@@ -86,9 +92,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       data-motion="on"
       data-scroll-behavior="smooth"
-      className={`${mona.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${barlow.variable} ${barlowCondensed.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body data-surface="dark" className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col">
         <InputModality />
         <JsonLd data={organization} />
         <a href="#main" className={skip}>
@@ -97,7 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#site-footer" className={skip}>
           Skip to footer
         </a>
-        <SiteHeader items={NAV} />
+        <SiteHeader />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>

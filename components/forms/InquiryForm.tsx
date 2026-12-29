@@ -35,7 +35,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 export function InquiryForm() {
   return (
-    <Suspense fallback={<InquiryFields initialPractice="Instant Booking" />}>
+    <Suspense fallback={<InquiryFields initialPractice="Missed Call Text-back" />}>
       <InquiryFromQuery />
     </Suspense>
   );
@@ -64,7 +64,8 @@ function starterNote(trade: string | null, missed: string | null): string {
 /** ?practice= preselects the service. ?trade= and ?missed= prefill a starter note from the calculator. */
 function InquiryFromQuery() {
   const params = useSearchParams();
-  const practice = practiceFromQuery(params.get("practice"));
+  const asked = params.get("practice");
+  const practice = asked ? practiceFromQuery(asked) : "Missed Call Text-back";
   const sent = params.get("sent");
   const initialNote = starterNote(params.get("trade"), params.get("missed"));
   return (
@@ -248,7 +249,7 @@ function InquiryFields({
             className="field"
           />
         </Field>
-        <Field label="Work email" id="email" error={errors.email}>
+        <Field label="Email" id="email" error={errors.email}>
           <input
             id="email"
             name="email"
@@ -261,7 +262,7 @@ function InquiryFields({
             className="field"
           />
         </Field>
-        <Field label="Company and role" id="companyRole" error={errors.companyRole}>
+        <Field label="Business and trade" id="companyRole" error={errors.companyRole}>
           <input
             id="companyRole"
             name="companyRole"
@@ -296,7 +297,7 @@ function InquiryFields({
           </select>
         </Field>
         <div className="sm:col-span-2">
-          <Field label="Where do bookings slip?" id="note" error={errors.note}>
+          <Field label="What happens now when you miss a call?" id="note" error={errors.note}>
             <textarea
               id="note"
               name="note"

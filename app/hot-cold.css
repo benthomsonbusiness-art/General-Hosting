@@ -1,0 +1,165 @@
+/*
+ * Hot and cold. Red is the call you missed, blue is the job you kept.
+ * Every hc- class belongs to the home, pricing and contact pages or to the header and footer.
+ */
+:root {
+  --hot: #c8202b;
+  --cold: #0b57b7;
+  --steel: #e7ebee;
+  --rail: #b9c3ca;
+  --condensed: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.hc-h1,
+.hc-h2,
+.hc-h3 {
+  font-family: var(--condensed);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.hc-h1 { font-size: clamp(3.4rem, 1.6rem + 6vw, 7rem); }
+.hc-h2 { font-size: clamp(2.5rem, 1.7rem + 2.9vw, 4rem); max-width: 13em; }
+.hc-h3 { font-size: 2.1rem; }
+.hc-lead { font-size: clamp(1.19rem, 1.1rem + 0.4vw, 1.375rem); line-height: 1.4; max-width: 30em; margin-top: 1.5rem; }
+.hc-note { font-size: 0.9375rem; }
+.hc-band { padding-block: clamp(3.5rem, 2rem + 5vw, 5.75rem); background: #fff; }
+.hc-link { font-weight: 600; color: var(--cold); text-decoration: underline; text-underline-offset: 4px; }
+
+.btn { min-height: 3.375rem; padding-inline: 1.5rem; border-radius: 4px; font-size: 1.125rem; }
+.btn-primary { box-shadow: none; }
+[data-surface="dark"] .btn-secondary { border: 2px solid #fff; background: none; box-shadow: none; }
+[data-surface="dark"] .btn-secondary:hover { background: rgb(255 255 255 / 0.14); }
+
+/* Header: the same red as the hero, so the two read as one block. */
+.hc-header { position: sticky; top: 0; z-index: 50; background: var(--hot); }
+.hc-header .wrap { display: flex; align-items: center; gap: 1.75rem; min-height: var(--header-h); }
+.hc-brand { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.hc-mark { width: 2rem; height: 2rem; flex: none; }
+.hc-wordmark { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+.hc-header nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.hc-header nav a,
+.hc-header-cta { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; white-space: nowrap; }
+.hc-header nav a:hover,
+.hc-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hc-header-cta { padding-inline: 1rem; border-radius: 4px; box-shadow: inset 0 0 0 2px #fff; }
+.hc-header-cta:hover { background: #fff; color: var(--hot); }
+
+/* Hero: the phone stands in both colors. --pool is the depth of the blue. */
+.hc-hero { --pool: 9rem; background: linear-gradient(to top, var(--cold) 0 var(--pool), var(--hot) var(--pool)); overflow: hidden; }
+.hc-hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); grid-template-rows: 1fr var(--pool); column-gap: 3rem; }
+.hc-hero-copy { padding-block: clamp(1.5rem, 3vw, 3rem) 3.5rem; }
+.hc-actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.9rem; }
+.hc-key { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 1.1rem; align-content: center; align-items: baseline; font-size: 1.2rem; }
+.hc-key strong { font: 700 2.75rem/1 var(--condensed); }
+.hc-phone { grid-column: 2; grid-row: 1 / 3; align-self: center; margin-block: 1.5rem 2rem; justify-self: end; width: min(350px, 100%); padding: 12px; border-radius: 46px; background: #0d1319; box-shadow: 18px 22px 0 rgb(20 32 43 / 0.28); }
+.hc-screen { display: flex; flex-direction: column; gap: 9px; min-height: 580px; padding: 16px 14px 18px; border-radius: 36px; background: #f4f6f8; color: var(--ink); font-size: 1rem; line-height: 1.38; }
+.hc-status { display: flex; justify-content: space-between; padding: 0 10px 4px; font-size: 0.875rem; font-weight: 600; }
+.hc-missed,
+.hc-booked { padding: 12px 14px; border-radius: 16px; }
+.hc-missed { background: var(--hot); color: #fff; }
+.hc-booked { margin-top: auto; background: #fff; border: 3px solid var(--cold); }
+.hc-missed strong,
+.hc-booked strong { display: block; font-size: 1.19rem; }
+.hc-booked strong { color: var(--cold); }
+.hc-stamp { align-self: center; font-size: 0.8125rem; color: #4d5a65; }
+.hc-out,
+.hc-in { max-width: 86%; padding: 10px 13px; border-radius: 18px; }
+.hc-out { align-self: flex-end; background: var(--cold); color: #fff; border-bottom-right-radius: 5px; }
+.hc-in { align-self: flex-start; background: #dde3e8; border-bottom-left-radius: 5px; }
+
+/* One pipe, hot at the top and cold from the customer's reply down. */
+.hc-run { background: var(--steel); }
+.hc-pipe { margin-block: 3.25rem 1.5rem; }
+.hc-pipe li { display: grid; grid-template-columns: 6.5rem 4rem minmax(0, 1fr); column-gap: 1.6rem; min-height: 8rem; }
+.hc-pipe time { font: 700 2.5rem/1 var(--condensed); text-align: right; font-variant-numeric: tabular-nums; }
+.hc-pipe-run { position: relative; width: 34px; margin-inline: auto; background: linear-gradient(90deg, #9d1720 0 12%, var(--hot) 12% 30%, #e8606a 30% 42%, var(--hot) 42% 82%, #9d1720 82%); }
+.hc-pipe li[data-cold] .hc-pipe-run { background: linear-gradient(90deg, #07407f 0 12%, var(--cold) 12% 30%, #5b95dd 30% 42%, var(--cold) 42% 82%, #07407f 82%); }
+.hc-pipe-run::before { content: ""; position: absolute; inset: 6px -9px auto; height: 26px; border-radius: 4px; background: linear-gradient(90deg, #6f7b85, #cfd7dc 32%, #8c98a2 70%, #5f6a73); }
+.hc-pipe h3 { font-size: 1.4375rem; font-weight: 600; line-height: 1.2; }
+.hc-pipe div { padding-top: 0.3rem; }
+.hc-pipe p { max-width: 36em; margin-top: 0.25rem; }
+
+/* The bill */
+.hc-price-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+.hc-price-grid > div > p { max-width: 28em; margin-top: 1.1rem; }
+.hc-bill { width: 100%; border-collapse: collapse; }
+.hc-bill th,
+.hc-bill td { padding-block: 0.8rem; border-bottom: 1px solid var(--rail); vertical-align: baseline; font-weight: 400; text-align: left; }
+.hc-bill td { padding-left: 1rem; text-align: right; white-space: nowrap; }
+.hc-bill .hc-total > * { padding-top: 1.1rem; border-top: 4px solid var(--ink); font: 700 3.4rem/1 var(--condensed); }
+.hc-bill .hc-split > * { font-weight: 600; }
+.hc-price-top { background: var(--hot); padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem); border-bottom: 1.25rem solid var(--cold); }
+.hc-price-top .hc-h1 { max-width: 10em; }
+.hc-options { margin-top: 2.5rem; border-top: 4px solid var(--ink); }
+.hc-options > div { display: grid; grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1.3fr); gap: 0.5rem 2.5rem; padding-block: 1.6rem; border-bottom: 1px solid var(--rail); }
+.hc-options dt { font-size: 1.3125rem; font-weight: 600; line-height: 1.25; }
+.hc-option-price { font: 700 2.5rem/0.95 var(--condensed); }
+.hc-option-price span { display: block; margin-top: 0.3rem; font: 500 1rem/1.2 var(--font-sans); }
+
+/* Who does the work */
+.hc-who { background: var(--ink); }
+.hc-who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.hc-who blockquote { font-size: 1.375rem; line-height: 1.45; }
+.hc-who figcaption { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid #56646f; color: var(--muted); }
+
+.hc-questions { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 3.5rem; }
+.hc-questions details { border-bottom: 1px solid var(--rail); }
+.hc-questions summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding-block: 0.8rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.hc-questions summary::after { content: ""; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.3rem; border: solid var(--cold); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.hc-questions details[open] summary::after { transform: rotate(-135deg); }
+.hc-questions details p { max-width: 40em; padding-bottom: 1.2rem; }
+
+.hc-check { background: var(--cold); }
+.hc-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.hc-expect { max-width: 30em; margin-top: 1.75rem; }
+.hc-expect li { padding-block: 0.8rem; border-top: 1px solid rgb(255 255 255 / 0.4); }
+.hc-check-panel { padding: clamp(1.5rem, 3vw, 2.5rem); background: #fff; border-radius: 4px; }
+.hc-check-panel > p { margin-top: 0.8rem; }
+.hc-check-panel > .btn { width: 100%; margin-top: 1.5rem; }
+
+.hc-footer { background: var(--ink); padding-block: 2.5rem; font-size: 0.9375rem; color: var(--muted); }
+.hc-footer:focus { outline: none; }
+.hc-footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.25rem; color: #fff; }
+.hc-footer nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.hc-footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.hc-footer p { max-width: 46rem; margin-top: 0.4rem; }
+
+@media (max-width: 60rem) {
+  .hc-header nav a:not([data-phone]) { display: none; }
+  .hc-hero { --pool: 11rem; }
+  .hc-hero-grid,
+  .hc-price-grid,
+  .hc-who-grid,
+  .hc-questions,
+  .hc-check-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .hc-hero-grid { grid-template-rows: auto; }
+  .hc-hero-copy { padding-bottom: 0; }
+  .hc-key { display: none; }
+  .hc-phone { grid-column: 1; grid-row: auto; justify-self: center; margin-block: 0 2.5rem; }
+  .hc-screen { min-height: 540px; }
+  .hc-options > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 40rem) {
+  .hc-header .wrap { gap: 0.9rem; }
+  .hc-header .hc-mark { display: none; }
+  .hc-header-cta { padding-inline: 0.7rem; font-size: 0.9375rem; }
+  .hc-actions .btn { width: 100%; }
+  .hc-pipe li { grid-template-columns: 2.9rem minmax(0, 1fr); column-gap: 1rem; min-height: 9.5rem; }
+  .hc-pipe-run { grid-column: 1; grid-row: 1 / 3; }
+  .hc-pipe time { grid-column: 2; font-size: 2rem; text-align: left; }
+  .hc-pipe div { grid-column: 2; padding-bottom: 1.4rem; }
+  .hc-bill .hc-total > * { font-size: 2.6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hc-screen > [style] { animation: hc-arrive 350ms var(--at) both; }
+  @keyframes hc-arrive {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
+
+/* Legal, error and not-found pages use the shared heading class. */
+.h1 { font-family: var(--condensed); font-weight: 700; line-height: 0.95; letter-spacing: -0.005em; }

@@ -52,6 +52,24 @@ const nextConfig: NextConfig = {
         destination: `${CANONICAL_SITE_URL}/:path*`,
         permanent: true,
       },
+      // Pages retired by the red and blue redesign. The code is still in the repo and these are
+      // temporary (307), so removing this block brings the old pages back.
+      { source: "/how-it-works", destination: "/pricing", permanent: false },
+      ...["/services", "/workflows", "/industries", "/testimonials", "/about", "/search"].map((source) => ({
+        source,
+        destination: "/",
+        permanent: false,
+      })),
+      ...["instant-booking", "reminders", "missed-calls"].map((slug) => ({
+        source: `/services/${slug}`,
+        destination: "/",
+        permanent: false,
+      })),
+      ...["missed-call-text-back", "web-lead-booking", "appointment-reminders"].map((id) => ({
+        source: `/workflows/${id}`,
+        destination: "/",
+        permanent: false,
+      })),
       { source: "/approach", destination: "/how-it-works", permanent: true },
       { source: "/insights", destination: "/", permanent: true },
       { source: "/insights/:slug", destination: "/", permanent: true },

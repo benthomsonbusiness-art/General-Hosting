@@ -2,7 +2,7 @@
 
 export const HOME = {
   metaDescription:
-    "Temporant builds and maintains n8n and Zapier workflows for missed calls, web inquiries, and appointment reminders for gyms and service businesses.",
+    "Miss a call on a job and your customer gets a text right away with a link to book. Missed-call text-back for plumbing, heating and home service shops.",
   problems: [
     { q: "Calls missed while you're coaching a class or with a client", workflowId: "missed-call-text-back" },
     { q: "Website leads that wait hours for an answer", workflowId: "web-lead-booking" },
@@ -88,13 +88,18 @@ export const ABOUT = {
 
 export const CONTACT = {
   metaDescription:
-    "Tell Temporant where bookings slip: missed calls during classes or jobs, slow replies to web leads or no-shows. Request a free booking audit.",
-  dek: "Tell us what kind of business you run, what calendar or software you use, and where bookings slip.",
+    "Get a free 15-minute call check from Temporant. We count last week's missed calls with you and say plainly if missed-call text-back is not worth it.",
+  dek: "Fifteen minutes, free. If you miss fewer than about five calls a week, we'll tell you to keep your money.",
   next: [
-    "Our team will ask how you handle calls, new leads, and appointments today.",
-    "You’ll get a recommendation on what to fix first and a setup quote if there’s a fit.",
-    "The audit is free. You decide whether to go ahead with setup.",
+    "We go through last week's call log with you and count what got missed.",
+    "We check whether the tools you already pay for can text people back.",
+    "You get a straight answer on whether setup is worth it, and what it costs.",
   ],
+};
+
+export const PRICING = {
+  metaDescription:
+    "What missed-call text-back costs with Temporant: one setup price, half to start and half after it works, optional monthly care, and what is not included.",
 };
 
 export const SEARCH_PAGE = {

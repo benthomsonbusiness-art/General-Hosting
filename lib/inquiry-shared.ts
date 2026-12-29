@@ -87,7 +87,7 @@ export const inquirySchema = z.object({
   ),
   companyRole: z.preprocess(
     cleanSingleLine,
-    z.string().min(2, "Enter your company and role.").max(140, "Enter your company and role."),
+    z.string().min(2, "Enter your business name and trade.").max(140, "Enter your business name and trade."),
   ),
   practice: z.preprocess(
     cleanSingleLine,
@@ -97,8 +97,8 @@ export const inquirySchema = z.object({
     cleanMultiline,
     z
       .string()
-      .min(8, "Describe the process in a sentence or two.")
-      .max(2000, "Describe the process in a sentence or two."),
+      .min(8, "Tell us in a sentence or two.")
+      .max(2000, "Tell us in a sentence or two."),
   ),
 });
 

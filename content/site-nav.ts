@@ -1,36 +1,13 @@
 export type NavLink = { label: string; href: string };
 
-export type NavItem = NavLink & {
-  /** Path prefixes that mark the link as current. */
-  match: string[];
-};
-
-/** Single source for the header, the mobile drawer and the footer. */
-export const NAV: NavItem[] = [
-  { label: "Workflows", href: "/workflows", match: ["/workflows", "/services"] },
-  { label: "Industries", href: "/industries", match: ["/industries"] },
-  { label: "Process & pricing", href: "/how-it-works", match: ["/how-it-works"] },
-  { label: "Testimonials", href: "/testimonials", match: ["/testimonials"] },
-  { label: "About", href: "/about", match: ["/about"] },
+/** Single source for the header and the footer. */
+export const NAV: NavLink[] = [
+  { label: "How it works", href: "/#how" },
+  { label: "Price", href: "/pricing" },
+  { label: "Questions", href: "/#questions" },
 ];
 
-/** Listed under the main items in the phone menu, which has no footer in view. */
-export const DRAWER_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Contact", href: "/contact" },
-];
-
-export const FOOTER: NavLink[] = [
-  { label: "Home", href: "/" },
-  { label: "Workflows", href: "/workflows" },
-  { label: "Services", href: "/services" },
-  { label: "How it works", href: "/how-it-works" },
-  { label: "Industries", href: "/industries" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Search", href: "/search" },
-];
+export const FOOTER: NavLink[] = [{ label: "Home", href: "/" }, ...NAV, { label: "Contact", href: "/contact" }];
 
 export const LEGAL_LINKS: NavLink[] = [
   { label: "Privacy", href: "/privacy" },

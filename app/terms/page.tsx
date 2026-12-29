@@ -5,7 +5,7 @@ import { trademarkLines, usedAppSlugs } from "@/lib/used-apps";
 
 const title = "Terms";
 const description =
-  "Website terms of use for Temporant (temporant.com), covering site materials, booking audit inquiries, and third-party marks.";
+  "Website terms of use for Temporant (temporant.com), covering site materials, inquiries, and third-party marks.";
 
 export const metadata = pageMetadata({ title, description, path: "/terms" });
 
@@ -27,7 +27,7 @@ export default function TermsPage() {
       </LegalSection>
       <LegalSection heading="Inquiries">
         <p>
-          Requesting a booking audit asks for an introductory conversation. Submitting the form
+          Requesting a call check asks for an introductory conversation. Submitting the form
           does not reserve capacity, form a contract, or obligate either party.
         </p>
       </LegalSection>
